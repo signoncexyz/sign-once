@@ -1,0 +1,80 @@
+/* Shell: rail, stage, gate (first run / locked), page header */
+.app { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); height: 100vh; min-height: 0; }
+.app[data-state="gate"] { grid-template-columns: minmax(0, 1fr); }
+.stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.demo-bar { flex: none; padding: 7px var(--pad-x); font: 500 13px/1.4 var(--font-mono); letter-spacing: .01em; color: var(--amber); background: #1a110c; border-top: 1px solid var(--hair-2); text-align: center; }
+
+/* ---- rail */
+.rail { display: flex; flex-direction: column; padding: 20px 14px 14px; background: linear-gradient(180deg, #130d0a 0%, #110b09 100%); border-right: 1px solid var(--hair); min-height: 0; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 22px; }
+.brand-mark { display: block; width: 30px; height: 30px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font: 600 15px/1.15 var(--font-ui); letter-spacing: -.01em; }
+.brand-ver { font-size: 13px; color: var(--mute); }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-sep { width: 100%; border: 0; border-top: 1px solid var(--hair); margin: 10px 0; }
+.nav-item { position: relative; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 12px; border-radius: var(--r); color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 14px; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.nav-item:hover { background: rgba(255, 240, 226, .05); color: var(--ink); }
+.nav-item.active { color: var(--ink); background: rgba(255, 240, 226, .07); }
+.nav-item.active::before { content: ""; position: absolute; left: -14px; top: 9px; bottom: 9px; width: 2px; background: var(--ember); border-radius: 0 2px 2px 0; }
+.nav-item svg { flex: none; opacity: .85; }
+.rail-foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.offline-chip { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--hair); border-radius: var(--r); background: transparent; color: var(--ink-2); transition: border-color var(--t-fast), background var(--t-fast); }
+.offline-chip:hover { border-color: var(--hair-2); background: rgba(255, 240, 226, .03); }
+.offline-chip svg { color: var(--ok); flex: none; }
+.offline-chip span { display: flex; flex-direction: column; line-height: 1.25; }
+.offline-chip strong { font-weight: 550; font-size: 13px; color: var(--ink); }
+.offline-chip small { font-size: 13px; color: var(--mute); }
+.rail-id { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 0 12px; }
+.rail-seed { display: flex; flex-direction: column; line-height: 1.2; }
+.rail-seed-label { font-size: 13px; color: var(--mute); }
+.rail-fp { font-size: 14px; letter-spacing: .06em; color: var(--ink); }
+
+/* ---- page */
+.page { padding: 26px var(--pad-x) 44px; max-width: 1180px; margin: 0 auto; animation: page-in var(--t-mid) var(--ease); }
+@keyframes page-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.page-head-text { min-width: 0; }
+.display { font: 400 42px/1.02 var(--font-display); letter-spacing: -.012em; color: var(--ink); text-wrap: balance; }
+.display em { font-style: italic; color: var(--pearl); }
+.lede { margin-top: 10px; max-width: 74ch; color: var(--ink-2); font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+.page-head-actions { display: flex; gap: 10px; flex: none; }
+.fatal { padding: 64px var(--pad-x); }
+
+/* ---- gate: welcome, unlock, create, restore */
+.gate { position: relative; min-height: 100%; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); align-items: center; padding: 0 0 0 clamp(36px, 7vw, 96px); overflow: hidden; animation: page-in var(--t-mid) var(--ease); }
+.gate { position: relative; }
+.gate-col { position: static; z-index: 2; padding: 84px 0 40px; max-width: 520px; }
+.gate-brand { position: absolute; top: 28px; left: clamp(36px, 7vw, 96px); display: flex; align-items: center; gap: 10px; z-index: 3; }
+.gate-brand img { width: 28px; height: 28px; }
+.gate-brand span { font: 600 15px var(--font-ui); letter-spacing: -.01em; }
+.gate h1.display { font-size: 60px; line-height: .98; letter-spacing: -.02em; }
+.gate .lede { font-size: 16px; margin-top: 18px; max-width: 46ch; }
+.gate-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.gate-foot { margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--ink-2); }
+.gate-foot li { display: flex; align-items: center; gap: 10px; }
+.gate-foot svg { color: var(--ok); flex: none; }
+.gate-art { position: absolute; right: 3%; top: 50%; width: min(70vh, 46vw, 640px); aspect-ratio: 1; transform: translateY(-50%); z-index: 1; pointer-events: none; }
+.gate-art::before { content: ""; position: absolute; inset: -60%; background:
+  radial-gradient(ellipse 15% 15% at 27% 50%, rgba(246, 196, 142, .30), transparent),
+  radial-gradient(ellipse 15% 15% at 73% 53%, rgba(231, 163, 192, .26), transparent),
+  radial-gradient(ellipse 14% 14% at 50% 84%, rgba(143, 104, 201, .28), transparent); }
+.gate-art img { position: relative; width: 100%; height: 100%; display: block; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .5)); }
+.gate.compact { grid-template-columns: minmax(0, 640px) minmax(0, 1fr); }
+.gate.compact .gate-art { opacity: .5; width: min(56vh, 34vw, 460px); right: 2%; }
+.gate.compact h1.display { font-size: 42px; }
+.gate.compact .lede { margin-top: 10px; font-size: 15px; max-width: 54ch; }
+.gate.compact .gate-col { padding-top: 76px; }
+.gate-step { font: 500 13px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 16px; }
+
+@media (max-width: 1020px) {
+  .display { font-size: 36px; }
+  .gate h1.display { font-size: 50px; }
+  .gate-art { opacity: .5; }
+}
+@media (max-height: 700px) {
+  .gate-brand { margin-bottom: 30px; }
+  .gate-col { padding: 28px 0; }
+  .gate h1.display { font-size: 52px; }
+}

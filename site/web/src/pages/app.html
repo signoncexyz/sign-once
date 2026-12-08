@@ -1,0 +1,108 @@
+<!--page {"title":"Sign Once in the browser: fork demo","desc":"The Sign Once signer as a web page, against a local fork of Robinhood Chain. For trying the flow, never for real funds.","css":["app"],"js":["signer"],"current":"/app","body":"apppage"} -->
+<div class="demo-bar">
+  <div class="wrap">
+    <p><strong>Browser demo, local fork only.</strong> This page is on a connected computer, so never type real recovery words here. The desktop app is the offline signer.</p>
+    <ul class="states" aria-live="polite">
+      <li data-st-sdk>SDK: checking</li>
+      <li data-st-fork>Fork: checking</li>
+    </ul>
+  </div>
+</div>
+
+<div class="wrap shell">
+  <ol class="rail" aria-label="Steps">
+    <li data-rail="seed" class="on"><b>Words</b><span>make or restore</span></li>
+    <li data-rail="account"><b>Account</b><span>address and keys</span></li>
+    <li data-rail="action"><b>Action</b><span>what to sign</span></li>
+    <li data-rail="sign"><b>Sign</b><span>read it, then sign</span></li>
+    <li data-rail="relay"><b>Relay</b><span>send to the fork</span></li>
+  </ol>
+
+  <div class="desk">
+    <h1>Try the <em>signer</em>.</h1>
+    <p class="dim">The desktop app does the same steps offline. <a href="/docs/features">See them on its real screens</a>.</p>
+
+    <div class="missing cut" data-missing>
+      <p><strong data-missing-title>Checking for the signing library.</strong> <span data-missing-text>Nothing can be created or signed until sdk/dist/once-sdk.js has loaded.</span></p>
+    </div>
+
+    <section class="step" data-step="seed" aria-labelledby="s1">
+      <h2 id="s1">Make 24 words, or restore</h2>
+      <p class="dim">The words are held in this page's memory only. Nothing is stored and nothing is sent.</p>
+      <div class="row">
+        <button class="btn cut primary" type="button" data-new>Make new words</button>
+        <button class="btn cut" type="button" data-restore-toggle aria-expanded="false">Restore from words</button>
+      </div>
+      <div data-restore hidden>
+        <label for="restore">Your 24 words, separated by spaces</label>
+        <textarea id="restore" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <button class="btn small cut" type="button" data-restore-go>Rebuild the tree</button>
+      </div>
+      <ol class="words-out" data-words aria-label="Recovery words">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+      </ol>
+      <form class="check3" data-check hidden>
+        <p>Type these three back to continue.</p>
+        <div class="row" data-check-fields></div>
+        <button class="btn small cut" type="submit">Check</button>
+      </form>
+      <p class="msg" data-msg="seed" role="status"></p>
+    </section>
+
+    <section class="step" data-step="account" aria-labelledby="s2">
+      <h2 id="s2">Your account</h2>
+      <dl class="kv">
+        <div><dt>Merkle root</dt><dd class="mono" data-root>not built yet</dd></div>
+        <div><dt>Address</dt><dd class="mono" data-address>not known yet</dd></div>
+        <div><dt>On the fork</dt><dd data-deployed>not checked</dd></div>
+        <div><dt>Keys left</dt><dd data-keys>1,024 per tree</dd></div>
+      </dl>
+      <div class="row">
+        <button class="btn cut" type="button" data-create disabled>Create it on the fork</button>
+        <button class="btn cut" type="button" data-fund disabled>Add 1 fork ETH</button>
+      </div>
+      <p class="msg" data-msg="account" role="status"></p>
+    </section>
+
+    <section class="step" data-step="action" aria-labelledby="s3">
+      <h2 id="s3">An action to sign</h2>
+      <form data-action>
+        <label for="to">Send fork ETH to</label>
+        <input id="to" autocomplete="off" spellcheck="false" value="0x000000000000000000000000000000000000dEaD">
+        <label for="amount">Amount in ETH</label>
+        <input id="amount" inputmode="decimal" autocomplete="off" value="0.01">
+        <button class="btn cut" type="submit" data-review disabled>Review it</button>
+      </form>
+      <p class="msg" data-msg="action" role="status"></p>
+    </section>
+
+    <section class="step" data-step="sign" aria-labelledby="s4">
+      <h2 id="s4">Read it, then sign</h2>
+      <div class="decoded cut">
+        <p class="big" data-d-title>Nothing to sign yet</p>
+        <dl class="kv" data-d-lines></dl>
+        <p class="warnline" data-d-warn hidden></p>
+      </div>
+      <div class="row"><button class="btn cut primary" type="button" data-sign disabled>Sign with the next key</button></div>
+      <div class="out" data-out hidden>
+        <canvas width="296" height="296" data-frames aria-label="Signature as animated QR frames"></canvas>
+        <div>
+          <p class="mono" data-frame-label></p>
+          <p class="dim">In the desktop setup, the online computer scans these frames.</p>
+          <button class="btn small cut" type="button" data-save>Save signed.json</button>
+        </div>
+      </div>
+      <p class="msg" data-msg="sign" role="status"></p>
+    </section>
+
+    <section class="step" data-step="relay" aria-labelledby="s5">
+      <h2 id="s5">Send it to the fork</h2>
+      <p class="dim">Anyone can relay a signed action. Here the local test node pays the gas.</p>
+      <div class="row">
+        <button class="btn cut" type="button" data-relay disabled>Relay on the fork</button>
+        <button class="btn cut" type="button" data-replay disabled>Send the same signature again</button>
+      </div>
+      <p class="msg" data-msg="relay" role="status"></p>
+    </section>
+  </div>
+</div>

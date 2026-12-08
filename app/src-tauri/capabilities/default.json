@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The offline signer: core defaults plus its own seven commands. No http, shell, opener, updater, fs, dialog or process plugin.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "allow-app-flags",
+    "allow-build-tree",
+    "allow-tree-progress",
+    "allow-vault-load",
+    "allow-vault-save",
+    "allow-vault-wipe",
+    "allow-save-file"
+  ]
+}

@@ -1,0 +1,11 @@
+/* /download: the ring on the left, the systems as a ruled list on the right */
+.dlp { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 80px; padding: 72px 0 120px; align-items: start; }
+.dlp-head h1 { font-size: clamp(56px, 6.6vw, 96px); margin-bottom: 20px; }
+.dlp-head img { width: 100%; height: auto; margin-top: 8px; -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent); mask-image: radial-gradient(closest-side, #000 74%, transparent); }
+@media (max-width: 900px) {
+  .dlp { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 40px 0 80px; }
+  .dlp-head img { max-width: 320px; margin: 0 auto; }
+}
+.dl-open { padding-bottom: 112px; }
+.dlp { padding-bottom: 72px; }
+.dlp-head h1 em { color: var(--ember); }

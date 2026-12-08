@@ -1,0 +1,9 @@
+[package]
+name = "sign-once-core"
+version = "0.1.0"
+description = "Pure logic of the Sign Once app: native key tree (keccak) and the vault file. No Tauri, no network."
+license = "MIT"
+edition = "2021"
+
+[dependencies]
+sha3 = "0.10"

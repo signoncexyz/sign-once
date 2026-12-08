@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>once-sdk.js in a browser (test page)</title>
+<!-- A bare static page, not the website: it only proves that sdk/dist/once-sdk.js runs the /app flow in a browser. -->
+</head>
+<body>
+<main>
+  <h1>Sign Once SDK, browser flow</h1>
+  <button id="create">Create seed</button>
+  <ol id="words"></ol>
+  <p>Fingerprint <span id="fingerprint"></span></p>
+  <button id="build" disabled>Build key tree (worker)</button>
+  <progress id="progress" max="1024" value="0"></progress>
+  <p>Root <code id="root"></code></p>
+  <p>Public seed <code id="pubseed"></code></p>
+  <textarea id="request-box" rows="6" cols="80" placeholder="paste the request frames (once nonce)"></textarea>
+  <button id="sign" disabled>Review and sign</button>
+  <p id="decoded"></p>
+  <p id="refusal" hidden></p>
+  <p>Digest <code id="digest"></code> key <span id="leaf"></span></p>
+  <div id="qr-stage"></div>
+  <button id="readback" disabled>Read the QR codes back</button>
+  <p id="readback-status"></p>
+</main>
+<script src="/vendor/jsQR.js"></script>
+<script type="module" src="./page.js"></script>
+</body>
+</html>

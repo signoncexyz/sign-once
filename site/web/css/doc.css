@@ -1,0 +1,54 @@
+.doc { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: 80px; align-items: start; padding: 64px 0 112px; }
+.outline { position: sticky; top: 96px; display: grid; border-left: 1px solid var(--line2); }
+.outline a { text-decoration: none; color: var(--mute); font-size: 14.5px; padding: 8px 0 8px 18px; border-left: 2px solid transparent; margin-left: -1px; }
+.outline a:hover { color: var(--ink); }
+.outline a.on { color: var(--ink); border-left-color: var(--ember); }
+.doc h1 { font-size: clamp(48px, 6vw, 80px); margin-bottom: 40px; }
+.doc h1 em { color: var(--ember); }
+.md h2 { margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--line2); scroll-margin-top: 80px; }
+.md h3 { margin: 24px 0 10px; }
+.md blockquote { margin: 0 0 24px; padding: 16px 20px; border: 1px solid var(--line2); background: var(--bg2); }
+.md blockquote p { margin: 0; }
+.md li pre { margin: 12px 0; }
+.md article ol, article.md ol, article.md ul { color: var(--ink2); padding-left: 20px; margin: 16px 0; }
+article.md li { margin-bottom: 10px; }
+.doc h2 { font-size: 38px; margin-bottom: 16px; }
+.doc .guide { margin: 0 0 28px; font-size: 15px; color: var(--mute); }
+.doc section { padding: 40px 0; border-top: 1px solid var(--line2); scroll-margin-top: 72px; }
+.doc p { color: var(--ink2); margin-bottom: 16px; }
+.doc article ol, .doc article ul { color: var(--ink2); padding-left: 20px; margin: 16px 0 0; }
+.doc article li { margin-bottom: 10px; }
+.doc strong { color: var(--ink); font-weight: 500; }
+.doc pre { --fill: var(--bg2); --edge: var(--line); padding: 18px 20px; margin: 18px 0; overflow-x: auto; font-size: 13.5px; line-height: 1.8; }
+.doc pre code { font-size: 13.5px; }
+.doc table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.doc thead th { font: 400 13px var(--mono); color: var(--mute); }
+.doc tbody th { font-weight: 500; width: 30%; }
+.doc td { color: var(--ink2); }
+.doc :not(pre) > code { overflow-wrap: anywhere; }
+.note { font: 400 13px/1.7 var(--mono); color: var(--mute) !important; }
+.big-line { font: 400 28px/1.35 var(--display); color: var(--ink) !important; }
+.big-line strong { font-weight: 400; color: var(--amber); }
+.tests td:last-child { font: 400 13px var(--mono); white-space: nowrap; }
+.tests td.pass { color: var(--ink); }
+.tests td.fail, .tests td.no { color: var(--ember); }
+.state-line { font: 400 28px/1.35 var(--display); color: var(--ink) !important; }
+.state-line::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 14px; border: 1px solid var(--ink2); transform: rotate(45deg); }
+.state-line.up::before { background: var(--amber); border-color: var(--amber); }
+
+.lost { padding: 110px 0 140px; display: grid; justify-items: start; gap: 22px; }
+.lost h1 { font-size: clamp(56px, 9vw, 112px); }
+.lost p { color: var(--ink2); }
+.lost-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 10px; }
+
+@media (max-width: 900px) {
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 32px; }
+  .outline { position: static; display: flex; flex-wrap: wrap; gap: 0 18px; border-left: 0; margin-bottom: 32px; }
+  .outline a { padding: 8px 0; border-left: 0; margin: 0; }
+  .doc h2 { font-size: 32px; }
+  .doc table, .doc tbody, .doc tr, .doc th, .doc td { display: block; width: auto !important; }
+  .doc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc tr { padding: 14px 0; border-bottom: 1px solid var(--line2); }
+  .doc th, .doc td { border: 0; padding: 0 0 4px; }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "once-vault",
+  "version": "0.1.0",
+  "description": "Sign Once companion CLI: show the request QR for the offline signer, relay signed actions, watch an account, run an x402 agent. Post-quantum one-time-key smart accounts on Robinhood Chain.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "once": "dist/once.mjs" },
+  "files": ["dist/once.mjs", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "keywords": ["post-quantum", "wots", "xmss", "smart-account", "robinhood-chain", "x402", "sign-once"],
+  "repository": { "type": "git", "url": "git+https://github.com/signoncexyz/sign-once.git" },
+  "homepage": "https://signonce.xyz",
+  "scripts": { "build": "node ../scripts/build-cli.mjs", "prepack": "node ../scripts/build-cli.mjs" }
+}

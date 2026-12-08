@@ -1,0 +1,15 @@
+{
+  "network": "local fork of Robinhood Chain mainnet (anvil)",
+  "chainId": 4663,
+  "rpc": "http://127.0.0.1:8590",
+  "deployer": "0xe4fe2ff724a129d8b6a254f45e2418b12053440e",
+  "relayer": "0xf52f853b679c028a57aa2cb49a1198898c3c549a",
+  "OnceFactory": {
+    "address": "0x57eac0d8082989e22e75ccb8be8df6246d9ff97f",
+    "tx": "0xcb9b13ca92cd40d971e935f1ea94e3c94b62b52ed5b68982ea2068488fe2203d",
+    "block": 132832572,
+    "gasUsed": 3466132
+  },
+  "implementation": "0xd513701422C127e8B6762C77FE9268156e1F7b71",
+  "deployedAt": 1796707701
+}

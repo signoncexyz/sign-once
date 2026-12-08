@@ -1,0 +1,80 @@
+<!-- FACT: the four things that happen to one key. SILHOUETTE: pinned; step list left, one large app window right over the lantern field. -->
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="how-track">
+    <div class="how-stage">
+      <canvas class="how-fall" aria-hidden="true"></canvas>
+      <div class="art how-art" data-art="lanterns" data-focus="0.5 0.6" aria-hidden="true"></div>
+      <div class="wrap how-in">
+        <div class="how-head">
+          <h2 id="how-h">How it <em>works</em>.</h2>
+          <p class="dim">One key from start to finish. Screens are the real app on a demo seed.</p>
+        </div>
+        <p class="vja" lang="ja" title="ichido: one time">一度</p>
+        <ol class="how-steps">
+          <li class="on">
+            <button type="button" class="how-text" data-how="0"><b>Create, offline</b><span>The app turns 24 words into 1,024 one-time keys on a computer with no network.</span></button>
+            <div class="how-vis v1">
+              <figure class="swin">
+                <figcaption><span>Create</span><span class="off">no network</span></figcaption>
+                <div class="shot">
+                  <img src="/img/app/w/create.webp" srcset="/img/app/w/create.webp 880w, /img/app/w/create@2x.webp 1760w" sizes="(max-width: 900px) 92vw, 760px" width="880" height="576" loading="lazy" decoding="async" alt="The create screen of the app: 24 words to write down on paper.">
+                  <i class="scan" aria-hidden="true"></i>
+                </div>
+              </figure>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="how-text" data-how="1"><b>Sign once</b><span>The app spells the request out. You hold the button, and the signature leaves the screen as QR frames.</span></button>
+            <div class="how-vis v2">
+              <figure class="swin">
+                <figcaption><span>Sign</span><span class="off">no network</span></figcaption>
+                <div class="shot">
+                  <img class="s-a" src="/img/app/w/decoded.webp" srcset="/img/app/w/decoded.webp 880w, /img/app/w/decoded@2x.webp 1760w" sizes="(max-width: 900px) 92vw, 760px" width="880" height="576" loading="lazy" decoding="async" alt="A request decoded into words: send 120 USDG, with every check the computer ran.">
+                  <img class="s-b" src="/img/app/w/qr.webp" srcset="/img/app/w/qr.webp 880w, /img/app/w/qr@2x.webp 1760w" sizes="(max-width: 900px) 92vw, 760px" width="880" height="576" loading="lazy" decoding="async" alt="The signed screen: a QR code carrying the signature, key 712 marked retired.">
+                </div>
+                <div class="qr-out" aria-hidden="true"><i></i><i></i><i></i></div>
+              </figure>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="how-text" data-how="2"><b>Relay</b><span>Any online computer checks the signature and sends it. The contract marks that key used.</span></button>
+            <div class="how-vis v3">
+              <figure class="swin relayed">
+                <figcaption><span>once relay, online computer</span><span class="lbl">fork run</span></figcaption>
+                <div class="shot">
+                  <pre><span>$ once relay signed.json</span><span class="mute">signature checked, nonce and deadline checked</span><span class="mute">sending</span></pre>
+                  <svg class="trail" viewBox="0 0 600 120" aria-hidden="true">
+                    <path class="ink" pathLength="1" d="M6 78 C 90 30, 150 112, 240 70 S 380 26, 456 62"/>
+                    <g class="blocks"><path d="M456 46h36v36h-36z"/><path d="M504 46h36v36h-36z"/><path class="hit" d="M552 46h36v36h-36z"/></g>
+                  </svg>
+                  <dl class="tx">
+                    <div><dt>Sent</dt><dd data-run="label">loading</dd></div>
+                    <div><dt>Block</dt><dd data-run="block">loading</dd></div>
+                    <div><dt>Gas used</dt><dd data-run="gas">loading</dd></div>
+                    <div><dt>Fork tx</dt><dd class="mono" data-run="hash">loading</dd></div>
+                  </dl>
+                  <p class="leaf"><i></i><span>Leaf <b data-run="leaf">0</b> marked used. <b data-run="left">1,023</b> keys left.</span></p>
+                </div>
+              </figure>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="how-text" data-how="3"><b>Retire</b><span>That key is finished for good. The next one lights up and your address stays the same.</span></button>
+            <div class="how-vis v4">
+              <div class="ringbox">
+                <div class="flat" data-how-ring aria-hidden="true"></div>
+                <p class="counter">Key <span class="roll"><i><b>1</b><b>2</b></i></span> of 1,024</p>
+                <canvas class="burn" aria-hidden="true"></canvas>
+              </div>
+              <figure class="swin">
+                <figcaption><span>Accounts</span><span class="off">no network</span></figcaption>
+                <div class="shot"><img src="/img/app/w/after.webp" srcset="/img/app/w/after.webp 880w, /img/app/w/after@2x.webp 1004w" sizes="(max-width: 900px) 92vw, 600px" width="880" height="535" loading="lazy" decoding="async" alt="The accounts screen after two signatures: 1,022 keys left, key 2 is next."></div>
+              </figure>
+            </div>
+          </li>
+        </ol>
+        <p class="how-links"><a class="textlink" href="/docs/guide">Read the whole guide</a></p>
+      </div>
+    </div>
+  </div>
+</section>

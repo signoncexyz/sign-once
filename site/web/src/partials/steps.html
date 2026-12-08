@@ -1,0 +1,108 @@
+<div class="opened" data-stepper>
+  <div class="op-head">
+    <h3 class="first-h" id="op-h">Open it the first time</h3>
+    <div class="op-tabs" role="tablist" aria-labelledby="op-h">
+      <button type="button" role="tab" id="op-t-win" aria-controls="op-win" aria-selected="true">Windows</button>
+      <button type="button" role="tab" id="op-t-verify" aria-controls="op-verify" aria-selected="false" tabindex="-1">Verify the file</button>
+      <button type="button" role="tab" id="op-t-linux" aria-controls="op-linux" aria-selected="false" tabindex="-1">Linux</button>
+      <button type="button" role="tab" id="op-t-mac" aria-controls="op-mac" aria-selected="false" tabindex="-1">macOS</button>
+    </div>
+    <button type="button" class="op-pause textlink" data-op-pause aria-pressed="false">Pause steps</button>
+  </div>
+
+  <div class="op-body" data-art-host>
+  <div class="art op-art" data-art="torii" data-focus="0.5 0.5" aria-hidden="true"></div>
+  <div class="op-panel" role="tabpanel" id="op-win" aria-labelledby="op-t-win">
+    <ol class="op-steps">
+      <li class="on">
+        <button type="button" class="op-t"><b>Download</b><span>Take the .msi to install, or the portable .exe to run without installing. The portable one needs WebView2, already on Windows 11.</span><i></i></button>
+        <div class="op-pic">
+          <div class="pic-files">
+            <p class="pic-bar">Pick one</p>
+            <a data-op-file="msi" href="#download" download><b data-op-name>.msi installer</b><span data-op-meta>loading</span></a>
+            <a data-op-file="portable" href="#download" download><b data-op-name>portable .exe</b><span data-op-meta>loading</span></a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <button type="button" class="op-t"><b>Windows asks once</b><span>The installers are not code-signed yet. Verify the file, then press More info and Run anyway.</span><i></i></button>
+        <div class="op-pic">
+          <div class="pic-warn" role="img" aria-label="Illustration of the SmartScreen warning: press More info, then Run anyway.">
+            <p class="w-t">Windows protected your PC</p>
+            <p class="w-s">SmartScreen stopped an app it does not recognise.</p>
+            <p class="w-more">More info</p>
+            <dl><div><dt>App</dt><dd>Sign-Once_0.1.0_x64_en-US.msi</dd></div><div><dt>Publisher</dt><dd>Unknown publisher</dd></div></dl>
+            <p class="w-btns"><span class="w-run">Run anyway</span><span>Don't run</span></p>
+          </div>
+          <p class="pic-note">Illustration of the Windows dialog.</p>
+        </div>
+      </li>
+      <li>
+        <button type="button" class="op-t"><b>First launch</b><span>The app opens on the create screen. Unplug the computer, then write the 24 words on paper.</span><i></i></button>
+        <div class="op-pic">
+          <figure class="swin"><figcaption><span>Sign Once, first launch</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/create.webp" srcset="/img/app/w/create.webp 880w, /img/app/w/create@2x.webp 1760w" sizes="(max-width: 900px) 92vw, 760px" width="880" height="576" loading="lazy" decoding="async" alt="The create screen with 24 words and a warning never to type them anywhere else."></div></figure>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="op-panel" role="tabpanel" id="op-verify" aria-labelledby="op-t-verify" hidden>
+    <ol class="op-steps">
+      <li class="on">
+        <button type="button" class="op-t"><b>Copy the SHA256</b><span>Take it from the card above, or from SHA256SUMS. Better still, read it on a second device.</span><i></i></button>
+        <div class="op-pic">
+          <div class="pic-hash">
+            <p class="pic-bar">Sign-Once_0.1.0_x64_en-US.msi</p>
+            <code data-op-hash>loading</code>
+            <button type="button" class="btn small cut" data-copy="" data-op-copy>Copy SHA256</button>
+          </div>
+        </div>
+      </li>
+      <li>
+        <button type="button" class="op-t"><b>Hash your download</b><span>Run one line in PowerShell, or in a Linux shell, in the folder where the file landed.</span><i></i></button>
+        <div class="op-pic">
+          <div class="pic-term">
+            <p class="pic-bar">PowerShell</p>
+            <pre><span>PS&gt; <b class="type">Get-FileHash .\Sign-Once_0.1.0_x64_en-US.msi</b></span><span class="mute">Algorithm  Hash</span><span class="out">SHA256     <em data-op-hash-up>loading</em></span></pre>
+            <p class="pic-bar">Linux shell</p>
+            <pre><span>$ <b class="type">sha256sum Sign-Once_0.1.0_x64_en-US.msi</b></span></pre>
+          </div>
+          <p class="pic-note">Illustration of the terminal. The hash is the real one from the manifest.</p>
+        </div>
+      </li>
+      <li>
+        <button type="button" class="op-t"><b>Compare</b><span>All 64 characters must match. If one differs, do not run the file.</span><i></i></button>
+        <div class="op-pic">
+          <div class="pic-match">
+            <label for="op-paste">Paste your result and the page compares it</label>
+            <input id="op-paste" type="text" spellcheck="false" autocomplete="off" placeholder="64 characters from your terminal">
+            <p class="m-row"><span>site</span><code data-op-hash>loading</code></p>
+            <p class="m-out" data-op-match role="status">Nothing pasted yet. The comparison runs in this tab and nothing is sent.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <button type="button" class="op-t"><b>Prove it's offline</b><span>In the app open Settings and run the check. Three connection attempts, all blocked.</span><i></i></button>
+        <div class="op-pic">
+          <figure class="swin"><figcaption><span>Settings, Prove it's offline</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/prove.webp" srcset="/img/app/w/prove.webp 520w, /img/app/w/prove@2x.webp 1040w" sizes="(max-width: 900px) 92vw, 760px" width="520" height="272" loading="lazy" decoding="async" alt="Prove it's offline: fetch, WebSocket and beacon each blocked by the policy."></div></figure>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="op-panel op-wait" role="tabpanel" id="op-linux" aria-labelledby="op-t-linux" hidden>
+    <p class="op-big">AppImage and .deb coming with the next build.</p>
+    <p class="dim">There is no Linux file on this server yet, so there is no button for one. The guide describes both packages and what they will need.</p>
+    <p><a class="textlink" href="/docs/guide#2-install">Linux notes in the guide</a></p>
+  </div>
+
+  <div class="op-panel op-wait" role="tabpanel" id="op-mac" aria-labelledby="op-t-mac" hidden>
+    <p class="op-big">From source now, signed download at public release.</p>
+    <pre class="cut"><code>git clone &lt;repository&gt;
+npm install
+cd app &amp;&amp; npx tauri build --target universal-apple-darwin</code></pre>
+    <p class="dim">Needs the Xcode command line tools and Rust. <span data-repo-note>The source repository is not public yet.</span></p>
+    <p><a class="textlink" href="/docs/guide#2-install">Build steps in the guide</a></p>
+  </div>
+  </div>
+</div>

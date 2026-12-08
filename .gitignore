@@ -1,0 +1,10 @@
+node_modules/
+contracts/lib/
+contracts/out/
+contracts/cache/
+app/src-tauri/target/
+app/src-tauri/gen/
+site/web/dl/
+data/
+.env
+*.log

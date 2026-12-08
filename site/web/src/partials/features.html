@@ -1,0 +1,39 @@
+<!-- FACT: what the app puts on screen before and after you sign. SILHOUETTE: two unequal columns of real app windows, one line under each. -->
+<section class="sec feats" id="features" aria-labelledby="feats-h">
+  <div class="wrap">
+    <div class="feats-head">
+      <h2 id="feats-h">What the screen <em>tells</em> you.</h2>
+      <p class="dim">Six screens from Sign Once 0.1.0, captured with a demo seed on a local fork.</p>
+    </div>
+    <div class="feats-cols">
+      <ul>
+        <li>
+          <figure class="swin"><figcaption><span>Sign, review</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/f-signer.webp" srcset="/img/app/w/f-signer.webp 640w, /img/app/w/f-signer@2x.webp 967w" sizes="(max-width: 900px) 92vw, 720px" width="640" height="369" loading="lazy" decoding="async" alt="You are about to sign: send 120 USDG, with token, recipient and amount."></div></figure>
+          <h3>Offline signer</h3><p>It writes the request out in words before any key is used.</p>
+        </li>
+        <li>
+          <figure class="swin"><figcaption><span>Sign, refused</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/f-stale.webp" srcset="/img/app/w/f-stale.webp 760w, /img/app/w/f-stale@2x.webp 1519w" sizes="(max-width: 900px) 92vw, 720px" width="760" height="239" loading="lazy" decoding="async" alt="Refused: older than what this computer already signed. No key was used."></div></figure>
+          <h3>Refuses stale nonces</h3><p>A request older than your last signature is turned away and no key is spent.</p>
+        </li>
+        <li>
+          <figure class="swin"><figcaption><span>Settings</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/f-offline.webp" srcset="/img/app/w/f-offline.webp 760w, /img/app/w/f-offline@2x.webp 1490w" sizes="(max-width: 900px) 92vw, 720px" width="760" height="270" loading="lazy" decoding="async" alt="Three connection attempts, fetch, WebSocket and beacon, each blocked."></div></figure>
+          <h3>Prove it's offline</h3><p>One button tries three real connections and shows each one blocked.</p>
+        </li>
+      </ul>
+      <ul>
+        <li>
+          <figure class="swin"><figcaption><span>Sign, unknown</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/f-unknown.webp" srcset="/img/app/w/f-unknown.webp 520w, /img/app/w/f-unknown@2x.webp 943w" sizes="(max-width: 900px) 92vw, 520px" width="520" height="409" loading="lazy" decoding="async" alt="Unknown call warning in red: the app cannot explain this request."></div></figure>
+          <h3>Unknown call warning</h3><p>A call it cannot explain turns red and stays locked until you type SIGN.</p>
+        </li>
+        <li>
+          <figure class="swin"><figcaption><span>Agents</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/f-agents.webp" srcset="/img/app/w/f-agents.webp 520w, /img/app/w/f-agents@2x.webp 833w" sizes="(max-width: 900px) 92vw, 520px" width="520" height="275" loading="lazy" decoding="async" alt="An allowance form: agent address, token and daily cap."></div></figure>
+          <h3>Scoped agents</h3><p>A program gets a daily cap, an end date and the only addresses it may pay.</p>
+        </li>
+        <li>
+          <figure class="swin"><figcaption><span>Guardians</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/f-guard.webp" srcset="/img/app/w/f-guard.webp 520w, /img/app/w/f-guard@2x.webp 668w" sizes="(max-width: 900px) 92vw, 520px" width="520" height="393" loading="lazy" decoding="async" alt="How a recovery runs: two of three guardians, then a seven day wait."></div></figure>
+          <h3>Guardians, 2 of 3</h3><p>Two of them can start a recovery. It waits 7 days and one signature of yours stops it.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+<!--page {"title":"Sign Once security: tests, threat model, limits","desc":"What the Sign Once test suite checks, what the design protects against, and what it does not. There has been no external audit yet.","css":["doc"],"js":["docs"],"current":"/security","body":"docpage"} -->
+<div class="wrap doc">
+  <nav class="outline" aria-label="On this page">
+    <a href="#audit">Audit status</a>
+    <a href="#tests">Tests</a>
+    <a href="#threats">Threat model</a>
+    <a href="#limits">Limits</a>
+  </nav>
+
+  <article>
+    <h1>What holds, and what <em>doesn't</em>.</h1>
+
+    <section id="audit">
+      <h2>Audit status</h2>
+      <p class="big-line">There has been <strong>no external security audit</strong>. Do not treat tests as one.</p>
+    </section>
+
+    <section id="tests">
+      <h2>Tests</h2>
+      <p data-test-lede>These are the properties the contract tests have to prove. The result column fills in from the test output file.</p>
+      <table class="tests">
+        <thead><tr><th scope="col">Property</th><th scope="col">How it is attacked</th><th scope="col">Result</th></tr></thead>
+        <tbody data-tests>
+          <tr data-match="flip"><th scope="row">A changed bit breaks the signature</th><td>Fuzzed bit flips in signature, message and key.</td><td data-result>pending</td></tr>
+          <tr data-match="reuse|used|twice|replay"><th scope="row">A used key never verifies again</th><td>Reuse of a leaf, plus an invariant test over many actions.</td><td data-result>pending</td></tr>
+          <tr data-match="path|proof"><th scope="row">The key must be in the tree</th><td>Wrong Merkle path.</td><td data-result>pending</td></tr>
+          <tr data-match="chain|account"><th scope="row">Bound to one chain and one account</th><td>Same signature on another chain id or account.</td><td data-result>pending</td></tr>
+          <tr data-match="deadline|expire"><th scope="row">Old signatures die</th><td>Submission after the deadline.</td><td data-result>pending</td></tr>
+          <tr data-match="batch|atomic"><th scope="row">A batch is all or nothing</th><td>One failing call inside a batch.</td><td data-result>pending</td></tr>
+          <tr data-match="reentr"><th scope="row">No re-entry</th><td>A target that calls back into the account.</td><td data-result>pending</td></tr>
+          <tr data-match="guardian|recover"><th scope="row">Recovery is slow and cancellable</th><td>Start, owner cancel, finish after 7 days, early finish.</td><td data-result>pending</td></tr>
+          <tr data-match="allow|cap|payee|revoke|agent"><th scope="row">Allowance limits hold</th><td>Past cap, after end, unlisted payee, after revoke.</td><td data-result>pending</td></tr>
+          <tr data-match="rotate"><th scope="row">The tree can be replaced</th><td>Root rotation, then old and new keys.</td><td data-result>pending</td></tr>
+          <tr data-match="crosssdk|sdk|ffi"><th scope="row">The SDK and the contract agree</th><td>Signatures made by the SDK verified in Solidity.</td><td data-result>pending</td></tr>
+        </tbody>
+      </table>
+      <p class="note" data-test-note>No test output on this server yet. Nothing above is claimed as passed.</p>
+    </section>
+
+    <section id="threats">
+      <h2>Threat model</h2>
+      <table>
+        <thead><tr><th scope="col">Attacker</th><th scope="col">Can</th><th scope="col">Cannot</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Malware on the online computer</th><td>Refuse to relay, delay, show you a false balance.</td><td>Read the keys or change a signed action.</td></tr>
+          <tr><th scope="row">A phishing site</th><td>Ask your offline app to sign something harmful.</td><td>Change how the offline screen describes it.</td></tr>
+          <tr><th scope="row">A relayer</th><td>Hold a signed action until its deadline.</td><td>Alter it or send it twice.</td></tr>
+          <tr><th scope="row">A stolen agent key</th><td>Spend up to the cap each day, to listed payees, until you revoke or it ends.</td><td>Touch anything else.</td></tr>
+          <tr><th scope="row">A future quantum computer</th><td>Derive ordinary keys: agent keys, guardian keys, the relayer's key.</td><td>Forge a signature from a hash-based key that was never published, or reuse a spent one.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="limits">
+      <h2>Limits</h2>
+      <ul>
+        <li><strong>The 24 words are everything.</strong> Whoever has them has the account.</li>
+        <li><strong>Never sign two different actions with the same key number.</strong> That weakens that key even if only one is sent. The app records what it signed and refuses lower numbers; two signers sharing the same words can still collide.</li>
+        <li><strong>Guardians use ordinary keys.</strong> Someone who can break two of them can start a recovery. You then have seven days to cancel, so run the watcher.</li>
+        <li><strong>The chain itself is not post-quantum.</strong> Its sequencer and the tokens' own contracts and admins are outside this design.</li>
+        <li><strong>The browser signer is a demo.</strong> It runs on a connected computer and is for the local fork only.</li>
+        <li><strong>The app is not code-signed yet.</strong> Verify the checksum before running it.</li>
+        <li><strong>Everything shown as a run was run on a local fork,</strong> not on mainnet.</li>
+      </ul>
+    </section>
+  </article>
+</div>

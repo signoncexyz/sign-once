@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-build-tree"
+description = "Enables the build_tree command without any pre-configured scope."
+commands.allow = ["build_tree"]
+
+[[permission]]
+identifier = "deny-build-tree"
+description = "Denies the build_tree command without any pre-configured scope."
+commands.deny = ["build_tree"]

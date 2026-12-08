@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-vault-load"
+description = "Enables the vault_load command without any pre-configured scope."
+commands.allow = ["vault_load"]
+
+[[permission]]
+identifier = "deny-vault-load"
+description = "Denies the vault_load command without any pre-configured scope."
+commands.deny = ["vault_load"]

@@ -1,0 +1,348 @@
+<!--how-->
+
+<!-- 4. FACT: the app decodes before it signs, agents are capped, recovery is slow on purpose.
+     SILHOUETTE: heading row, then three tall picture tiles with a working card floating on each. -->
+<section id="account" class="sec">
+  <div class="wrap">
+    <div class="acc-head">
+      <h2>The account that never <em>reuses</em> a key.</h2>
+      <p class="dim">A smart account on Robinhood Chain that only moves when a one-time key signs. Three things you can try here, with example numbers.</p>
+    </div>
+
+    <div class="trio">
+      <article class="tile" data-art-host>
+        <div class="art" data-art="tile-signer" data-focus="0.5 0"><img src="/img/art/card-signer.webp" srcset="/img/art/card-signer.webp 1x, /img/art/card-signer@2x.webp 2x" width="424" height="740" loading="lazy" decoding="async" alt="A seal stamp lifted from washi paper. Its print is the octagon ring with one key lit."></div>
+        <p class="vja" lang="ja" title="kagi: key">鍵</p>
+        <div class="float win cut">
+          <div class="win-bar"><span>Sign</span><span class="off">no network</span></div>
+          <div class="decoded">
+            <p class="big">Send 250 USDG</p>
+            <p class="mono">to 0x7a1f4c02…9be0c09e</p>
+            <div class="swap">
+              <dl class="kv">
+                <div><dt>Call</dt><dd>USDG transfer</dd></div>
+                <div><dt>Expires</dt><dd>14:05 UTC</dd></div>
+                <div><dt>Key</dt><dd data-sign-key>312 of 1,024</dd></div>
+              </dl>
+              <div class="sig-qr" data-sign-qr><canvas width="132" height="132" aria-label="Demo signature frames"></canvas><p><b data-qr-title>Nothing has left this screen.</b><span data-qr-sub>After you sign, the signature crosses to the online computer as QR frames or a file.</span></p></div>
+            </div>
+            <button class="btn cut primary" type="button" data-sign>Sign with key 312</button>
+            <p class="sign-out" data-sign-out role="status">Example action. A call it cannot decode is shown as unknown.</p>
+          </div>
+        </div>
+        <header class="tile-cap"><h3>Offline signer</h3><p>You read the action in words, on a computer that cannot reach the network.</p></header>
+      </article>
+
+      <article class="tile" id="agents" data-art-host>
+        <div class="art" data-art="tile-agents" data-focus="0.5 0"><img src="/img/art/card-agents.webp" srcset="/img/art/card-agents.webp 1x, /img/art/card-agents@2x.webp 2x" width="424" height="740" loading="lazy" decoding="async" alt="Rows of stone lanterns running into mist. One near the front is lit."></div>
+        <div class="float allow cut" data-allow>
+          <p class="mono mute">Allowance, example. Agent 0x3c4e…91ab, USDG</p>
+          <p class="used"><strong data-used>18</strong> <span>of 25 USDG today</span></p>
+          <div class="cap" role="img" aria-label="Daily cap used"><i data-bar style="--v:.72"></i></div>
+          <div class="allow-btns">
+            <button class="btn small cut" type="button" data-pay="5">Pay 5</button>
+            <button class="btn small cut" type="button" data-pay="12">Pay 12</button>
+            <button class="btn small cut" type="button" data-revoke>Revoke</button>
+          </div>
+          <p class="verdict" data-verdict role="status">Ends 7 Jan 2027. Two listed payees.</p>
+        </div>
+        <header class="tile-cap"><h3>Scoped agents</h3><p>A bot spends from an allowance you signed once. The cap, the end date and the payee list hold it.</p></header>
+      </article>
+
+      <article class="tile" id="guardians" data-art-host>
+        <div class="art" data-art="tile-guard" data-focus="0.5 0"><img src="/img/art/card-guard.webp" srcset="/img/art/card-guard.webp 1x, /img/art/card-guard@2x.webp 2x" width="424" height="740" loading="lazy" decoding="async" alt="A vermilion torii gate between dark cedars. One segment of the ring floats in its light."></div>
+        <div class="float guard cut" data-guard>
+          <div class="g-people" role="group" aria-label="Example guardians">
+            <button type="button" class="g cut" aria-pressed="false"><b>Guardian A</b><span>press to approve</span></button>
+            <button type="button" class="g cut" aria-pressed="false"><b>Guardian B</b><span>press to approve</span></button>
+            <button type="button" class="g cut" aria-pressed="false"><b>Guardian C</b><span>press to approve</span></button>
+          </div>
+          <div class="g-time">
+            <label for="gday" class="sr">Days since the recovery started</label>
+            <input id="gday" type="range" min="0" max="7" step="1" value="0" disabled>
+            <ol class="days" aria-hidden="true"><li>start</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>day 7</li></ol>
+            <div class="g-foot">
+              <p data-g-state role="status">0 of 2 approvals. Nothing is pending.</p>
+              <button class="btn small cut" type="button" data-g-cancel disabled>Cancel with one key</button>
+            </div>
+          </div>
+        </div>
+        <header class="tile-cap"><h3>Guardians</h3><p>Two of three can start a recovery. It then waits seven days, in the open.</p></header>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!--features-->
+
+<!-- 5. FACT: what each part of the account does. SILHOUETTE: tabs and four points left, one tall picture right with the app card on it. -->
+<section class="sec deep" aria-labelledby="deep-h">
+  <div class="wrap deep-grid">
+    <div class="deep-head">
+    <h2 id="deep-h">Inside the <em>account</em>.</h2>
+    <div class="tabs" role="tablist" aria-label="Parts of the account">
+      <button role="tab" id="t-acc" aria-controls="p-acc" aria-selected="true"><b>Account</b><span>1,024 keys, one address</span></button>
+      <button role="tab" id="t-agt" aria-controls="p-agt" aria-selected="false" tabindex="-1"><b>Agents</b><span>capped allowance keys</span></button>
+      <button role="tab" id="t-grd" aria-controls="p-grd" aria-selected="false" tabindex="-1"><b>Guardians</b><span>2 of 3, then 7 days</span></button>
+      <button role="tab" id="t-rec" aria-controls="p-rec" aria-selected="false" tabindex="-1"><b>Recovery</b><span>24 words, any offline PC</span></button>
+    </div>
+    </div>
+
+    <div class="deep-art">
+      <p class="vja" lang="ja" title="toro: lantern">灯籠</p>
+      <div class="art" data-art="deep" data-focus="0.5 0.5"><img src="/img/art/deep.webp" srcset="/img/art/deep.webp 1x, /img/art/deep@2x.webp 2x" width="600" height="720" loading="lazy" decoding="async" alt="A field of stone lanterns under a pale moon. One lantern is lit."></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-acc" aria-labelledby="t-acc">
+      <figure class="swin">
+        <figcaption><span>Accounts</span><span class="off">no network</span></figcaption>
+        <div class="shot"><img src="/img/app/w/accounts.webp" srcset="/img/app/w/accounts.webp 640w, /img/app/w/accounts@2x.webp 1280w" sizes="(max-width: 1000px) 440px, 480px" width="640" height="380" loading="lazy" decoding="async" alt="The accounts screen: 309 keys left of 1,024 and the next key lit."></div>
+      </figure>
+      <ul class="specs">
+        <li><h3>24 words make the tree</h3><p>BIP-39 words derive every one-time key on your machine. The contract stores one Merkle root.</p></li>
+        <li><h3>One key, one action</h3><p>WOTS+ with keccak256, w=16, 67 chains. The contract checks the signature and the path, then marks the key used.</p></li>
+        <li><h3>The address stays</h3><p>CREATE2 fixes it before deployment. Rotating to a new root before the tree runs out does not move funds.</p></li>
+        <li><h3>Single calls or batches</h3><p>One signature can cover several calls, and they succeed or fail together.</p></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-agt" aria-labelledby="t-agt" hidden>
+      <figure class="swin">
+        <figcaption><span>Agents</span><span class="off">no network</span></figcaption>
+        <div class="shot"><img src="/img/app/w/agents.webp" srcset="/img/app/w/agents.webp 640w, /img/app/w/agents@2x.webp 1280w" sizes="(max-width: 1000px) 440px, 480px" width="640" height="380" loading="lazy" decoding="async" alt="The agents screen: give an allowance with a daily cap, end date and payees."></div>
+      </figure>
+      <ul class="specs">
+        <li><h3>Daily cap per token</h3><p>The contract counts what was spent today and refuses the payment that would pass the cap.</p></li>
+        <li><h3>An end date</h3><p>After it, the agent's key moves nothing.</p></li>
+        <li><h3>Listed payees only</h3><p>A payment to an address you did not list is refused, whatever the amount.</p></li>
+        <li><h3>Revoke with one signature</h3><p>One one-time signature ends the allowance. Made for x402 payments by software.</p></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-grd" aria-labelledby="t-grd" hidden>
+      <figure class="swin">
+        <figcaption><span>Guardians</span><span class="off">no network</span></figcaption>
+        <div class="shot"><img src="/img/app/w/guardians.webp" srcset="/img/app/w/guardians.webp 640w, /img/app/w/guardians@2x.webp 1280w" sizes="(max-width: 1000px) 440px, 480px" width="640" height="380" loading="lazy" decoding="async" alt="The guardians screen: three addresses and how a recovery runs."></div>
+      </figure>
+      <ul class="specs">
+        <li><h3>Optional</h3><p>No guardians until you sign them in. Then three addresses, threshold two.</p></li>
+        <li><h3>Slow on purpose</h3><p>A recovery cannot finish before seven days have passed.</p></li>
+        <li><h3>You can say no</h3><p>While it waits, any valid one-time signature from you cancels it.</p></li>
+        <li><h3>A watcher on your side</h3><p>The companion CLI's watch command alerts you when a recovery starts and can submit a cancel you signed in advance.</p></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-rec" aria-labelledby="t-rec" hidden>
+      <figure class="swin">
+        <figcaption><span>Create, check</span><span class="off">no network</span></figcaption>
+        <div class="shot"><img src="/img/app/w/words-check.webp" srcset="/img/app/w/words-check.webp 640w, /img/app/w/words-check@2x.webp 1280w" sizes="(max-width: 1000px) 440px, 480px" width="640" height="380" loading="lazy" decoding="async" alt="The app asks for three of the 24 words back before it goes on."></div>
+      </figure>
+      <ul class="specs">
+        <li><h3>Same words, same keys</h3><p>Any offline computer with the app rebuilds the same tree and the same address.</p></li>
+        <li><h3>Old backups cannot reuse a key</h3><p>The app takes the next key number from the chain by QR and refuses a number lower than its own record.</p></li>
+        <li><h3>Fresh tree, same address</h3><p>Rotate the root with one signature if you think the words were seen.</p></li>
+        <li><h3>No back door</h3><p>Lose the words without guardians and nobody can restore the account. There is no admin.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FACT: a published public key can be attacked later; a spent one-time key is worth nothing.
+     SILHOUETTE: one switch over two drawings side by side, then a three-column ledger. -->
+<section class="sec why" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="why-top">
+      <h2 id="why-h">Why <em>one-time</em> keys.</h2>
+      <div>
+        <p>Every address that has ever signed has already published its public key on chain. A future quantum computer can harvest those keys and drain the accounts later.</p>
+        <button class="qswitch" type="button" role="switch" aria-checked="false" data-quantum><i></i>Suppose that computer exists</button>
+      </div>
+    </div>
+
+    <div class="threat" data-threat>
+      <figure>
+        <figcaption><b>An ordinary wallet</b><span>one key, reused for everything</span></figcaption>
+        <svg viewBox="0 40 520 120" role="img" aria-labelledby="th-a">
+          <title id="th-a">One key signs again and again; its public key is on chain.</title>
+          <g class="one-key"><polygon points="46,52 92,52 116,76 116,122 92,146 46,146 22,122 22,76"/></g>
+          <text x="69" y="104" text-anchor="middle" class="t-in" data-a-key>live</text>
+          <g class="sigs"><path d="M116 99H500"/><g><rect x="170" y="91" width="16" height="16"/><rect x="236" y="91" width="16" height="16"/><rect x="302" y="91" width="16" height="16"/><rect x="368" y="91" width="16" height="16"/><rect x="434" y="91" width="16" height="16"/></g></g>
+        </svg>
+        <ul class="key"><li><i class="k-sig"></i>signature after signature, same key</li><li data-a-note>public key already on chain</li></ul>
+        <p class="out" data-a-out role="status">Funds sit behind a key that never changes.</p>
+      </figure>
+      <figure>
+        <figcaption><b>Sign Once</b><span>a new key for every action</span></figcaption>
+        <svg viewBox="22 40 502 120" role="img" aria-labelledby="th-b">
+          <title id="th-b">Used keys are spent. Unused keys have never been published.</title>
+          <g class="spent"><polygon points="30,76 54,64 66,76 66,122 54,134 30,122"/><polygon points="90,76 114,64 126,76 126,122 114,134 90,122"/><polygon points="150,76 174,64 186,76 186,122 174,134 150,122"/><polygon points="210,76 234,64 246,76 246,122 234,134 210,122"/></g>
+          <g class="now"><polygon points="280,68 310,52 326,68 326,130 310,146 280,130"/></g>
+          <g class="sealed"><polygon points="360,76 384,64 396,76 396,122 384,134 360,122"/><polygon points="420,76 444,64 456,76 456,122 444,134 420,122"/><polygon points="480,76 504,64 516,76 516,122 504,134 480,122"/></g>
+        </svg>
+        <ul class="key"><li><i class="k-spent"></i>spent: public, refused</li><li><i class="k-next"></i>next</li><li><i class="k-sealed"></i>not yet published</li></ul>
+        <p class="out" data-b-out role="status">Only the root of the tree is public before a key is used.</p>
+      </figure>
+    </div>
+
+    <table class="attacks">
+      <caption class="sr">Five attacks and what Sign Once does about them</caption>
+      <thead><tr><th scope="col">Attack</th><th scope="col">What it does to a hot wallet</th><th scope="col">What Sign Once does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Malware</th><td>Copies the key off the connected computer.</td><td>Keys exist only on a computer with no network. The online side only relays signed actions.</td></tr>
+        <tr><th scope="row">Phishing site</th><td>Asks you to approve something that is not what it says.</td><td>The offline screen decodes the call into words. The site cannot draw on that screen.</td></tr>
+        <tr><th scope="row">Clipboard swap</th><td>Replaces the address you pasted.</td><td>You read the recipient on the offline screen before signing, and the signature covers it exactly.</td></tr>
+        <tr><th scope="row">Hijacked agent</th><td>Spends everything its key can reach.</td><td>It reaches one allowance: capped per day, listed payees, an end date, revocable.</td></tr>
+        <tr><th scope="row">Quantum computer, later</th><td>Derives the private key from a public key already on chain.</td><td>Finds public keys that are spent. The contract accepts each one only once.</td></tr>
+      </tbody>
+    </table>
+    <p class="limit">What it does not stop: someone who holds your 24 words, and you approving a payment you read but did not mean.</p>
+  </div>
+</section>
+
+<!-- 7. FACT: where to get it and how to check it. SILHOUETTE: a wide picture of the gate, one card of files on its right, then a 3-step path. -->
+<section class="sec dl" id="download" aria-labelledby="dl-h">
+  <div class="wrap dl-head">
+    <h2 id="dl-h">Take the signer <em>offline</em>.</h2>
+    <p class="dim">Install once, then pull the cable. A signature crosses back to the online computer as animated QR frames or a file.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="gate" data-art-host>
+      <p class="vja" lang="ja" title="torii: shrine gate">鳥居</p>
+      <div class="art" data-art="torii-wide" data-focus="0 0.5"><picture><source media="(max-width: 1000px)" srcset="/img/art/gate-tall.webp 1x, /img/art/gate-tall@2x.webp 2x" width="420" height="480"><img src="/img/art/gate.webp" srcset="/img/art/gate.webp 1x, /img/art/gate@2x.webp 2x" width="1312" height="784" loading="lazy" decoding="async" alt="A torii gate leading into warm light between cedars. One segment of the ring floats inside it."></picture></div>
+      <div class="gate-ui">
+        <figure class="qr">
+          <canvas width="296" height="296" data-qr aria-label="Animated QR frames carrying a demo payload the size of one signature"></canvas>
+          <figcaption><span class="mono" data-qr-frame>frame 1</span><span>Demo payload the size of one signature: 2,144 B of WOTS+ chains and a 320 B Merkle path.</span></figcaption>
+        </figure>
+        <div class="dl-right">
+          <!--downloads-->
+          <p class="guide"><a class="textlink" href="/download">All downloads on one page</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap first">
+    <!--steps-->
+    <p class="guide"><a class="textlink" href="/docs/guide">The full user guide: install, verify, back up, sign, relay, recover</a></p>
+  </div>
+</section>
+
+<!-- 8. FACT: how to verify without trusting us, and the fork run. SILHOUETTE: headline over a picture left, 2x2 methods and evidence right, then a full-width receipt. -->
+<section class="sec check" id="check" aria-labelledby="check-h">
+  <div class="wrap check-grid">
+    <div class="check-head">
+      <h2 id="check-h">Don't trust the label. <em>Check</em> it.</h2>
+      <p class="dim">"Offline" is a word anyone can print. Four ways to find out, none of which needs our say-so.</p>
+      <div class="sealbox" data-art-host>
+        <p class="vja" lang="ja" title="in: seal">印</p>
+        <div class="art" data-art="seal" data-focus="0.5 0"><img src="/img/art/seal.webp" srcset="/img/art/seal.webp 1x, /img/art/seal@2x.webp 2x" width="520" height="600" loading="lazy" decoding="async" alt="A seal pressed once on washi paper. The print is the octagon ring."></div>
+        <figure class="prove swin">
+          <figcaption><span>Prove it's offline</span><span class="off">no network</span></figcaption>
+          <div class="shot"><img src="/img/app/w/prove.webp" srcset="/img/app/w/prove.webp 520w, /img/app/w/prove@2x.webp 1040w" sizes="(max-width: 1000px) 484px, 480px" width="520" height="272" loading="lazy" decoding="async" alt="Prove it's offline in the app: three connection attempts, each blocked by the policy."></div>
+        </figure>
+      </div>
+    </div>
+    <div class="check-body">
+      <ol class="methods">
+        <li><h3>Pull the plug</h3><p>Use a computer in airplane mode, or one that never goes online. Create, sign and show the QR. Nothing asks for a network.</p></li>
+        <li><h3>Prove it's offline</h3><p>In the app, Settings has a button that tries three network calls while your Wi-Fi is on and shows each one blocked by the app's own policy. That is the screen on the left.</p></li>
+        <li><h3>Watch it with a firewall</h3><p>Open Resource Monitor, Network tab, and use the app for a while. It should never appear in the list.</p></li>
+        <li><h3>Read the source</h3><p>Contracts, SDK, CLI and app are MIT. <span data-repo>The public repository opens at launch.</span></p></li>
+      </ol>
+      <div class="prose">
+        <p>The end-to-end run uses a local anvil fork of Robinhood Chain, not mainnet. It created an account, sent, batched and moved a stock token, let an agent pay twice and saw the contract <a data-ev="run" href="/status">refuse the third payment</a>.</p>
+        <p><a data-ev="forge" href="/status">Contract tests</a> and <a data-ev="npm" href="/status">SDK and CLI tests</a> are published as plain text files.<span data-ev-state hidden> Files not on this server yet are listed on the status page.</span> <a data-ev="gas" href="/status">Gas per action</a> comes from the same tests. There has been no external security audit yet; <a href="/security">the limits are listed here</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap evidence">
+    <div class="receipt cut">
+      <div class="r-bar"><b>Fork run</b><span data-run-meta>local anvil fork of chain 4663</span></div>
+      <table>
+        <thead><tr><th scope="col">What was sent</th><th scope="col">Contract said</th><th scope="col" class="num">Gas</th><th scope="col">Fork tx</th></tr></thead>
+        <tbody data-ledger><tr><td colspan="4">Loading the run.</td></tr></tbody>
+      </table>
+      <p class="r-foot" data-run-note>Fork hashes exist only on the local fork; no explorer knows them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FACT: the holder perk, off until launch. SILHOUETTE: relay line and switch left, the mended segment right. -->
+<section class="sec holders" id="holders" aria-labelledby="hold-h">
+  <div class="wrap hold-grid">
+    <div>
+      <h2 id="hold-h">What holders <em>get</em>.</h2>
+      <p class="dim">Relayed, gas-free actions for accounts whose owner holds the token minimum. Announced at launch, off until then.</p>
+    <div class="relay" data-relay>
+      <div class="r-tabs" role="group" aria-label="Who pays gas"><button type="button" class="cut" aria-pressed="true" data-mode="today">Today</button><button type="button" class="cut" aria-pressed="false" data-mode="holder">Holder relay, preview</button></div>
+      <ol class="route">
+        <li><b>You sign offline</b><span>one key, one action</span></li>
+        <li><b data-relayer>You send it</b><span data-relayer-sub>or anyone you like</span></li>
+        <li><b>The contract checks it</b><span>and retires the key</span></li>
+      </ol>
+      <p class="pays"><span>Gas paid by</span> <strong data-payer>whoever relays: usually you</strong></p>
+      <p class="mono mute" data-relay-note>Holder relay is off. The token and its minimum are announced at launch.</p>
+    </div>
+    </div>
+    <figure class="kin" data-art-host>
+      <p class="vja" lang="ja" title="kintsugi: mending with gold">金継ぎ</p>
+      <div class="art" data-art="kintsugi" data-focus="0.5 0.5"><img src="/img/art/kintsugi.webp" srcset="/img/art/kintsugi.webp 1x, /img/art/kintsugi@2x.webp 2x" width="640" height="620" loading="lazy" decoding="async" alt="A retired ring segment on a stone slab, its crack sealed with gold."></div>
+      <figcaption>Retired, not erased: the contract keeps a mark for every spent key.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 10. FACT: no paid tiers, one cost: gas. SILHOUETTE: poster words in rows, then bars drawn to gas scale. -->
+<section class="sec free" id="free" aria-labelledby="free-h">
+  <div class="wrap">
+    <h2 id="free-h" class="poster"><span>Free.</span> <span>Open.</span> <span><em>Yours.</em></span></h2>
+    <div class="free-grid">
+      <ul class="terms">
+        <li><b>Free</b><span>No paid tiers. The app, contracts, SDK and CLI cost nothing, now and later.</span></li>
+        <li><b>Open</b><span>MIT license. Builds come with SHA256SUMS and, from CI, build attestations.</span></li>
+        <li><b>Yours</b><span>No admin, no upgrade switch, no owner key on the factory. Anyone can relay for you.</span></li>
+      </ul>
+      <div class="gas">
+        <h3>The one cost is gas</h3>
+        <p class="dim" data-gas-lede>A hash-based signature is checked in full on chain, so it costs more than an ordinary one.</p>
+        <ul class="bars">
+          <li><span>Send ETH</span><i data-gbar="execute"></i><b data-gnum="execute">pending</b></li>
+          <li><span>Send TSLA</span><i data-gbar="erc20"></i><b data-gnum="erc20">pending</b></li>
+          <li><span>Batch of 3</span><i data-gbar="batch"></i><b data-gnum="batch">pending</b></li>
+          <li><span>Rotate the root</span><i data-gbar="rotate"></i><b data-gnum="rotate">pending</b></li>
+        </ul>
+        <p class="mono mute" data-gas-note>Design target about 300,000 gas per action. Measured numbers land here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. The visitor does the verb. SILHOUETTE: the ring again, centre stage, hold button under it. -->
+<section class="sec last" id="retire" aria-labelledby="last-h">
+  <div class="wrap last-grid">
+    <div class="last-copy">
+      <h2 id="last-h">Retire one <em>yourself</em>.</h2>
+      <p class="dim">Hold the button. The lit key signs, burns out and the next one takes its place. Let go early and nothing is spent.</p>
+      <button class="hold cut" type="button" data-hold><i></i><span>Hold to retire a key</span></button>
+      <p class="mono" data-hold-state role="status">0 keys retired on this page.</p>
+      <div class="cta"><a class="btn cut primary" href="#download">Download the app</a><a class="textlink" href="/app">Try it in the browser</a></div>
+    </div>
+    <div class="last-stage" data-last-stage></div>
+  </div>
+</section>
+
+<!-- 12. Closing scene. SILHOUETTE: full-bleed picture, headline top left, one line bottom left, button bottom right. -->
+<section class="horizon" aria-labelledby="hz-h" data-art-host>
+  <div class="art" data-art="horizon" data-focus="0.62 0.6"><picture><source media="(max-width: 720px)" srcset="/img/art/horizon-tall.webp 1x, /img/art/horizon-tall@2x.webp 2x" width="420" height="640"><img src="/img/art/horizon.webp" srcset="/img/art/horizon.webp 1x, /img/art/horizon@2x.webp 2x" width="1440" height="640" loading="lazy" decoding="async" alt="Ink-wash mountains with the crystal ring rising behind them like a sun."></picture></div>
+  <div class="wrap hz-in">
+    <div class="hz-top">
+      <p class="ichigo"><b lang="ja">一期一会</b> ichigo ichie, one time, one meeting</p>
+      <h2 id="hz-h">One key, one <em>meeting</em>.</h2>
+    </div>
+    <p class="hz-line">Each key meets your account once. It signs, the contract retires it, and the address stays.</p>
+    <a class="btn cut primary" href="#download">Download the app</a>
+  </div>
+</section>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Once docs: keys, account, CLI, builds</title>
+<meta name="description" content="How Sign Once signs with one-time keys, what the account contract does, the companion CLI commands, and how to build and verify.">
+<meta property="og:title" content="Sign Once docs: keys, account, CLI, builds">
+<meta property="og:description" content="How Sign Once signs with one-time keys, what the account contract does, the companion CLI commands, and how to build and verify.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://signonce.xyz/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0A08">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>@font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Geist Mono;src:url(/fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:Instrument Fallback;src:local("Times New Roman");size-adjust:85%;ascent-override:116%;descent-override:36%}:root{--bg: #0f0a08;--bg2: #16100d;--panel: #1c1512;--line: rgba(255, 240, 226, .09);--line2: rgba(255, 240, 226, .18);--ink: #f4ece3;--ink2: #bdb2a6;--mute: #94897e;--pearl: #fff1e2;--amber: #f6c48e;--rose: #e7a3c0;--violet: #8f68c9;--ember: #ff5a1f;--display: "Instrument Serif", "Instrument Fallback", Georgia, serif;--ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;--mono: "Geist Mono", ui-monospace, Consolas, monospace;--cut: 8px;--ease: cubic-bezier(.2, .75, .2, 1);--pad: clamp(20px, 4.4vw, 64px);--wide: 1312px;color-scheme:dark}*,*:before,*:after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}html.lenis{scroll-behavior:auto}.word{display:inline-block}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}body:after{content:"";position:fixed;inset:0;background:url(/img/grain.png);pointer-events:none;z-index:60;opacity:.5}h1,h2,h3,h4{font-weight:400;margin:0;text-wrap:balance}h1,h2{font-family:var(--display)}h1{font-size:clamp(58px,7.9vw,118px);line-height:.93;letter-spacing:-.022em}h2{font-size:clamp(44px,5vw,72px);line-height:.98;letter-spacing:-.015em}h3{font:500 21px/1.3 var(--ui);letter-spacing:-.015em}h1 em,h2 em{font-style:italic;color:var(--pearl)}p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line2)}a:hover{text-decoration-color:var(--ink)}img,svg,canvas{max-width:100%}img{height:auto;display:block}code,.mono{font-family:var(--mono);font-size:max(.88em,13px);font-variant-ligatures:none}:focus-visible{outline:2px solid var(--ember);outline-offset:3px}[hidden]{display:none!important}.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:10px 16px;z-index:100}.skip:focus{left:8px;top:8px}.wrap{width:min(var(--wide),100% - 2 * var(--pad));margin-inline:auto}.dim{color:var(--ink2)}.mute{color:var(--mute)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cut{--fill: var(--bg2);--edge: var(--line2);position:relative;isolation:isolate;background:var(--edge);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}.cut:before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--fill);clip-path:inherit}.btn{--fill: var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;font:500 15px/1 var(--ui);color:var(--ink);text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:transform .16s var(--ease),color .16s var(--ease)}.btn:before{transition:background-color .16s var(--ease)}.btn:hover{--edge: var(--ink2);text-decoration:none}.btn:active{transform:scale(.98)}.btn.primary{--edge: var(--ink);--fill: var(--ink);color:var(--bg)}.btn.primary:hover{--edge: var(--ember);--fill: var(--ember);color:#140805}.btn.small{min-height:36px;padding:0 14px;font-size:14px;--cut: 6px}.btn[disabled],.btn[aria-disabled=true],.btn.primary[aria-disabled=true]{color:var(--mute);--edge: var(--line2);--fill: var(--bg);cursor:not-allowed;transform:none}.btn.primary:focus-visible,.btn:focus-visible{outline:none;--edge: var(--ember);box-shadow:inset 0 0 0 3px var(--ember)}.textlink{font-weight:500;font-size:15px;text-decoration-color:var(--line2);text-underline-offset:5px}.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}.bar{height:64px;display:flex;align-items:center;gap:18px;width:min(var(--wide),100% - 2 * var(--pad));margin-inline:auto}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:400 25px/1 var(--display);white-space:nowrap;padding:6px 0}.brand img{width:26px;height:26px}.ca{--fill: var(--bg2);--cut: 6px;display:flex;align-items:center;gap:10px;height:36px;padding:0 4px 0 12px;min-width:0}.ca .mono{color:var(--ink2);font-size:13px;white-space:nowrap}.ca .btn{min-height:28px;padding:0 12px;font-size:13px;--cut: 5px}.links{display:flex;gap:22px;margin-left:auto;font-size:14.5px}.links a{text-decoration:none;color:var(--ink2);padding:8px 0}.links a:hover,.links a[aria-current=page]{color:var(--ink)}.icons{display:flex;gap:2px}.icons a{display:grid;place-items:center;width:36px;height:36px;color:var(--ink2)}.icons a:hover{color:var(--ink)}.icons svg{width:17px;height:17px;fill:currentColor}.bar>.btn{flex:none}.menu{display:none;margin-left:auto}.menu>summary{list-style:none;cursor:pointer;--cut: 6px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;font-size:14px}.menu>summary::-webkit-details-marker{display:none}.menu nav{position:absolute;left:0;right:0;top:64px;background:var(--bg2);border-bottom:1px solid var(--line2);padding:6px var(--pad) 16px;display:grid}.menu nav a{padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}.menu nav span{padding:14px 0 0;font:400 13px var(--mono);color:var(--ink2)}@media (max-width: 1320px){.ca .ca-long{display:none}}@media (min-width: 1321px){.ca .ca-short{display:none}}@media (max-width: 1100px){.links,.icons,.bar>.ghost{display:none}.menu{display:block}}@media (max-width: 620px){.bar>.ca,.bar>.btn.primary{display:none}}.foot{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14px;color:var(--ink2)}.foot .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:baseline;justify-content:space-between}.foot nav{display:flex;flex-wrap:wrap;gap:4px 26px}.foot nav a{text-decoration:none;padding:6px 0}.foot nav a:hover{color:var(--ink);text-decoration:underline}.foot p{color:var(--mute);max-width:52ch}.sample{display:inline-block;font:400 13px/1.5 var(--mono);color:var(--amber);border-bottom:1px dashed rgba(246,196,142,.5)}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}.doc{display:grid;grid-template-columns:220px minmax(0,760px);gap:80px;align-items:start;padding:64px 0 112px}.outline{position:sticky;top:96px;display:grid;border-left:1px solid var(--line2)}.outline a{text-decoration:none;color:var(--mute);font-size:14.5px;padding:8px 0 8px 18px;border-left:2px solid transparent;margin-left:-1px}.outline a:hover{color:var(--ink)}.outline a.on{color:var(--ink);border-left-color:var(--ember)}.doc h1{font-size:clamp(48px,6vw,80px);margin-bottom:40px}.doc h1 em{color:var(--ember)}.md h2{margin-top:40px;padding-top:36px;border-top:1px solid var(--line2);scroll-margin-top:80px}.md h3{margin:24px 0 10px}.md blockquote{margin:0 0 24px;padding:16px 20px;border:1px solid var(--line2);background:var(--bg2)}.md blockquote p{margin:0}.md li pre{margin:12px 0}.md article ol,article.md ol,article.md ul{color:var(--ink2);padding-left:20px;margin:16px 0}article.md li{margin-bottom:10px}.doc h2{font-size:38px;margin-bottom:16px}.doc .guide{margin:0 0 28px;font-size:15px;color:var(--mute)}.doc section{padding:40px 0;border-top:1px solid var(--line2);scroll-margin-top:72px}.doc p{color:var(--ink2);margin-bottom:16px}.doc article ol,.doc article ul{color:var(--ink2);padding-left:20px;margin:16px 0 0}.doc article li{margin-bottom:10px}.doc strong{color:var(--ink);font-weight:500}.doc pre{--fill: var(--bg2);--edge: var(--line);padding:18px 20px;margin:18px 0;overflow-x:auto;font-size:13.5px;line-height:1.8}.doc pre code{font-size:13.5px}.doc table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}.doc th,.doc td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.doc thead th{font:400 13px var(--mono);color:var(--mute)}.doc tbody th{font-weight:500;width:30%}.doc td{color:var(--ink2)}.doc :not(pre)>code{overflow-wrap:anywhere}.note{font:400 13px/1.7 var(--mono);color:var(--mute)!important}.big-line{font:400 28px/1.35 var(--display);color:var(--ink)!important}.big-line strong{font-weight:400;color:var(--amber)}.tests td:last-child{font:400 13px var(--mono);white-space:nowrap}.tests td.pass{color:var(--ink)}.tests td.fail,.tests td.no{color:var(--ember)}.state-line{font:400 28px/1.35 var(--display);color:var(--ink)!important}.state-line:before{content:"";display:inline-block;width:14px;height:14px;margin-right:14px;border:1px solid var(--ink2);transform:rotate(45deg)}.state-line.up:before{background:var(--amber);border-color:var(--amber)}.lost{padding:110px 0 140px;display:grid;justify-items:start;gap:22px}.lost h1{font-size:clamp(56px,9vw,112px)}.lost p{color:var(--ink2)}.lost-links{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:10px}@media (max-width: 900px){.doc{grid-template-columns:minmax(0,1fr);gap:0;padding-top:32px}.outline{position:static;display:flex;flex-wrap:wrap;gap:0 18px;border-left:0;margin-bottom:32px}.outline a{padding:8px 0;border-left:0;margin:0}.doc h2{font-size:32px}.doc table,.doc tbody,.doc tr,.doc th,.doc td{display:block;width:auto!important}.doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.doc tr{padding:14px 0;border-bottom:1px solid var(--line2)}.doc th,.doc td{border:0;padding:0 0 4px}}</style>
+<script src="/vendor/boot.js"></script>
+</head>
+<body class="docpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/"><img src="/img/mark.svg" alt="" width="26" height="26">Sign Once</a>
+    <div class="ca cut">
+      <span class="mono" data-ca><span class="ca-long">Contract address appears here at launch</span><span class="ca-short">CA at launch</span></span>
+      <button class="btn small cut" type="button" data-buy disabled>Buy</button>
+    </div>
+    <nav class="links" aria-label="Main">
+      <a href="/#account">Account</a>
+      <a href="/#agents">Agents</a>
+      <a href="/#guardians">Guardians</a>
+      <a href="/#download">Download</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <span class="icons">
+      <a href="https://x.com/signonce" rel="noopener" target="_blank" aria-label="Sign Once on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a>
+      <a href="https://github.com/signoncexyz" rel="noopener" target="_blank" aria-label="Sign Once on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.900-1.300 2.7-1 2.7-1 .5 1.300.2 2.300.1 2.6a3.900 3.900 0 0 1 1 2.7c0 3.900-2.300 4.7-4.600 5 .4.3.7.900.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+    </span>
+    <a class="btn small cut ghost" href="/app">Try it in the browser</a>
+    <a class="btn small cut primary" href="/#download">Download</a>
+    <details class="menu">
+      <summary class="cut">Menu</summary>
+      <nav aria-label="Menu">
+        <a href="/#account">Account</a>
+        <a href="/#agents">Agents</a>
+        <a href="/#guardians">Guardians</a>
+        <a href="/#download">Download</a>
+        <a href="/docs" aria-current="page">Docs</a>
+        <a href="/app">Try it in the browser</a>
+        <a href="https://x.com/signonce" rel="noopener" target="_blank">Sign Once on X</a>
+        <a href="https://github.com/signoncexyz" rel="noopener" target="_blank">GitHub</a>
+        <span>Contract address appears here at launch. Buy opens then.</span>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap doc">
+  <nav class="outline" aria-label="On this page">
+    <a href="#start">Start</a>
+    <a href="#keys">One-time keys</a>
+    <a href="#account">The account</a>
+    <a href="#agents">Agent allowances</a>
+    <a href="#guardians">Guardians</a>
+    <a href="#cli">Companion CLI</a>
+    <a href="#build">Build from source</a>
+    <a href="#verify">Verify a download</a>
+  </nav>
+
+  <article>
+    <h1>The <em>docs</em>.</h1>
+    <p class="guide"><a class="textlink" data-guide href="/docs/guide">User guide</a> <a class="textlink" href="/docs/features">Features, screen by screen</a></p>
+
+    <section id="start">
+      <h2>Start</h2>
+      <p>Sign Once is an offline signer and a smart account on Robinhood Chain (chain 4663). The signer never goes online. A second, connected computer relays what it signs.</p>
+      <pre class="cut"><code># keys used, recovery, allowances
+once status &lt;account&gt;
+
+# next key number as a QR
+once nonce &lt;account&gt;
+
+# send a signed action, pay gas
+once relay signed.json</code></pre>
+      <p class="note">The CLI package <code>once-vault</code> is not on npm yet. Until it is, run it from the source tree.</p>
+      <ol>
+        <li>On a computer with no network, install the app and write down the 24 words.</li>
+        <li>On the connected computer, get the account address and fund it.</li>
+        <li>Show the offline app the next-key QR, check the action in words, sign.</li>
+        <li>Scan the signature frames, or carry the file across, and relay it.</li>
+      </ol>
+    </section>
+
+    <section id="keys">
+      <h2>One-time keys</h2>
+      <p>The 24 words derive 1,024 WOTS+ key pairs. Their public-key hashes are the leaves of a Merkle tree, and only its root is stored in the account (an XMSS-style construction).</p>
+      <table>
+        <tbody>
+          <tr><th scope="row">Hash</th><td>keccak256</td></tr>
+          <tr><th scope="row">Winternitz parameter</th><td>w = 16, 67 chains</td></tr>
+          <tr><th scope="row">Keys per root</th><td>1,024 (path of 10 hashes)</td></tr>
+          <tr><th scope="row">Signature</th><td>67 × 32 bytes, plus a 320-byte Merkle path</td></tr>
+          <tr><th scope="row">Standing</th><td>Same family as NIST SP 800-208 (XMSS and LMS). Not a NIST-certified implementation.</td></tr>
+        </tbody>
+      </table>
+      <p>Each action carries the key number, the signature and the path. The contract verifies the signature against the leaf and the leaf against the root, marks the key used and refuses it from then on.</p>
+      <p>The signed message binds the chain id, account address, nonce, deadline, target, value, the hash of the calldata and a gas limit, so a signature cannot be moved to another chain, account or call.</p>
+    </section>
+
+    <section id="account">
+      <h2>The account</h2>
+      <p>Accounts are created by a factory with CREATE2, so the address is known from the first root before anything is deployed. The factory has no owner, no admin and no upgrade path.</p>
+      <table>
+        <thead><tr><th scope="col">Action</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>execute</code></th><td>One call: target, value, data.</td></tr>
+          <tr><th scope="row"><code>executeBatch</code></th><td>Several calls that succeed or fail together.</td></tr>
+          <tr><th scope="row"><code>rotateRoot</code></th><td>Move to a fresh tree. Needed before the current one runs out. The address stays.</td></tr>
+          <tr><th scope="row"><code>setGuardians</code></th><td>Three guardians, threshold two.</td></tr>
+          <tr><th scope="row"><code>grantAllowance</code></th><td>Give an agent address a capped budget.</td></tr>
+          <tr><th scope="row"><code>revokeAllowance</code></th><td>End it with one signature.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="agents">
+      <h2>Agent allowances</h2>
+      <p>You sign once: agent address, token, daily cap, end time and a list of payees. After that the agent spends with its own ordinary key, inside those limits. The contract refuses a payment past the cap, after the end time, to an unlisted payee or after revocation.</p>
+      <pre class="cut"><code># x402 demo, with a refusal at the cap
+once agent</code></pre>
+      <p>The agent key is not post-quantum. Treat the allowance as the amount you can afford to lose.</p>
+    </section>
+
+    <section id="guardians">
+      <h2>Guardians</h2>
+      <p>Optional. Any two of three guardian addresses can start a recovery that proposes a new root. It can finish only after seven days. While it waits, any valid one-time signature from you cancels it.</p>
+      <pre class="cut"><code># alert on recovery, can cancel
+once watch &lt;account&gt;</code></pre>
+    </section>
+
+    <section id="cli">
+      <h2>Companion CLI</h2>
+      <p>The connected half of the setup. It never holds the 24 words.</p>
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>once status</code></th><td>Reads an account: keys used, guardians, pending recovery, allowances.</td></tr>
+          <tr><th scope="row"><code>once nonce</code></th><td>Prints a QR of the next key number and nonce for the offline app.</td></tr>
+          <tr><th scope="row"><code>once relay</code></th><td>Sends a signed action from a file or a scanned QR.</td></tr>
+          <tr><th scope="row"><code>once agent</code></th><td>The x402 demo: pays from an allowance and shows the refusal past the cap.</td></tr>
+          <tr><th scope="row"><code>once watch</code></th><td>Polls the account, alerts when a recovery starts, can submit a pre-signed cancel.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="build">
+      <h2>Build from source</h2>
+      <p>Windows is the system that gets an installer download. macOS and Linux have none yet: build them yourself, or run the release workflow in the repository, which produces a universal .dmg, an AppImage and a .deb with build attestations. <span data-repo>The repository opens at launch.</span></p>
+      <p>You need Node, Rust with cargo, and the Tauri 2 prerequisites for your system.</p>
+      <pre class="cut"><code>cd app
+npm install
+cargo tauri build</code></pre>
+      <p>Installers from the release workflow can be checked against the repository that built them:</p>
+      <pre class="cut"><code>gh attestation verify &lt;file&gt; --repo &lt;owner/repository&gt;</code></pre>
+    </section>
+
+    <section id="verify">
+      <h2>Verify a download</h2>
+      <p>Compare the hash of the file with the matching line in <a data-sums href="#verify">SHA256SUMS</a><span data-sums-state>, which is not on this server yet</span>.</p>
+      <pre class="cut"><code># Windows
+certutil -hashfile &lt;file&gt; SHA256
+# macOS
+shasum -a 256 &lt;file&gt;
+# Linux
+sha256sum &lt;file&gt;</code></pre>
+      <p>The app is not code-signed yet, so Windows SmartScreen warns once. Check the hash first, then choose More info and Run anyway.</p>
+    </section>
+  </article>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/mark.svg" alt="" width="26" height="26">Sign Once</a>
+    <nav aria-label="Footer">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="https://github.com/signoncexyz" rel="noopener" target="_blank">GitHub</a>
+      <a href="https://x.com/signonce" rel="noopener" target="_blank">X</a>
+      <a href="/security">Security</a>
+      <a href="/status">Status</a>
+    </nav>
+    <p>MIT licensed. No external audit yet. Robinhood Chain, chain id 4663.</p>
+  </div>
+</footer>
+
+<script type="module" src="/vendor/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "name": "Sign Once",
+  "short": "Once",
+  "ticker": "ONCE",
+  "tagline": "Every key signs once.",
+  "one_liner": "A post-quantum smart account on Robinhood Chain. Keys are made on an offline computer, each one signs a single action, then the contract retires it. Even a quantum computer only ever finds spent keys.",
+  "story": {
+    "threat": "Every address that has ever signed has already published its public key on chain. A future quantum computer can harvest those keys and drain them later.",
+    "answer": "Sign Once never reuses a key. Each action is signed by a fresh hash-based one-time key made offline; the contract checks it, retires it and expects the next one.",
+    "proof_line": "Don't trust the label. Check it."
+  },
+  "chain": { "name": "Robinhood Chain", "id": 4663, "explorer": "https://robinhoodchain.blockscout.com" },
+  "signature": {
+    "scheme": "WOTS+ one-time keys (keccak256, w=16, 67 chains) under an XMSS-style Merkle tree of 1,024 keys per root",
+    "family": "hash-based, the same family as NIST SP 800-208 (XMSS/LMS); not claimed to be a NIST-certified implementation",
+    "target_gas": "about 300k per action, measured in our own Foundry tests"
+  },
+  "product": [
+    "Offline desktop app (Tauri 2, Rust): 24-word seed, key tree, decoded action screen, signature out as animated QR or file",
+    "Smart account contract: execute, batch, rotate root, agent allowances, guardians",
+    "Guardians: optional 2-of-3 recovery with a 7-day timelock the owner cancels with any valid one-time signature",
+    "Agents: capped allowance keys for x402 payments (daily cap, end date, payee allowlist, revoke with one signature)",
+    "Companion CLI (npm once-vault): relayer, nonce/QR bridge, local watcher that alerts and can trigger a pre-signed evacuation",
+    "Everything open source (MIT), reproducible builds with SHA256SUMS and build attestations"
+  ],
+  "holder_perk": "Relayed (gas-free) actions for accounts whose owner holds the token minimum; announced at launch, off until then",
+  "domain": "signonce.xyz",
+  "x_handle": "signonce",
+  "npm": "once-vault",
+  "github_org": "signoncexyz",
+  "ca": "",
+  "ca_label": "Contract address appears here at launch",
+  "palette": {
+    "bg": "#0F0A08",
+    "bg_2": "#16100D",
+    "panel": "#1C1512",
+    "hairline": "rgba(255,240,226,0.09)",
+    "ink": "#F4ECE3",
+    "ink_2": "#BDB2A6",
+    "mute": "#857A70",
+    "pearl": "#FFF1E2",
+    "amber": "#F6C48E",
+    "rose": "#E7A3C0",
+    "violet": "#8F68C9",
+    "ember": "#FF5A1F",
+    "ember_deep": "#B8280A"
+  },
+  "palette_rules": "warm near-black page; text in warm ivory; the crystal iridescence (amber -> pearl -> rose -> violet) only on the logo, hero subject and one glow pair per section; ember is the ONE accent: the lit key segment, live states, the primary CTA hover, never body text",
+  "type": {
+    "display": "Instrument Serif (one italic word per big headline)",
+    "ui": "Geist",
+    "mono": "Geist Mono (specs, hashes, CLI, labels)"
+  },
+  "logo": {
+    "mark": "brand/logo/once-ring-mark.png",
+    "icon": "brand/logo/once-ring-1024.png",
+    "generator": "brand/logo/gen.py",
+    "flat_favicon": "brand/logo/once-mark-small.svg is RETIRED (mayfly); make a flat 2-tone octagon ring favicon from gen.py geometry",
+    "idea": "the O of once as an octagonal crystal ring of 8 keys; one segment glows ember and lifts out: the key that signs once and is retired"
+  },
+  "ports": { "web": 5440, "fork_anvil": 8590, "fork_proxy": 8591 }
+}

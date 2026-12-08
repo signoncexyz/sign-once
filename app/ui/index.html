@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Once</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="img/ring-96.png" type="image/png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/sign.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app" class="app" data-state="boot">
+    <aside class="rail" id="rail" aria-label="Sidebar"></aside>
+    <div class="stage">
+      <main id="main" class="main" tabindex="-1" aria-live="polite"></main>
+      <footer id="demo-bar" class="demo-bar" hidden></footer>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script src="js/vendor/jsQR.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "note": "Read by the offline app (copied in at build time) and by the CLI. To go live: put the two mainnet addresses from DEPLOY.md into the robinhood entry and rebuild. The fork entry is rewritten from config/fork.json by scripts/sync-networks.mjs.",
+  "networks": [
+    {
+      "id": "robinhood",
+      "name": "Robinhood Chain",
+      "chainId": 4663,
+      "test": false,
+      "rpc": "https://rpc.mainnet.chain.robinhood.com",
+      "factory": "",
+      "implementation": ""
+    },
+    {
+      "id": "fork",
+      "name": "Local fork (test only)",
+      "chainId": 4663,
+      "test": true,
+      "rpc": "http://127.0.0.1:8590",
+      "factory": "0x57eac0d8082989e22e75ccb8be8df6246d9ff97f",
+      "implementation": "0xd513701422C127e8B6762C77FE9268156e1F7b71"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-app-flags"
+description = "Enables the app_flags command without any pre-configured scope."
+commands.allow = ["app_flags"]
+
+[[permission]]
+identifier = "deny-app-flags"
+description = "Denies the app_flags command without any pre-configured scope."
+commands.deny = ["app_flags"]

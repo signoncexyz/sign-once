@@ -1,0 +1,28 @@
+/* the download list, shared by the home section and /download */
+.plats { list-style: none; margin: 0; padding: 0; }
+.plats li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 24px; padding: 28px 0; border-top: 1px solid var(--line2); }
+.plats li:first-child { border-top: 0; padding-top: 6px; }
+.plats h3 { font: 400 32px/1.1 var(--display); }
+.plats li > div { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.plats p { color: var(--ink2); font-size: 15.5px; }
+.plats .get { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.plats .state { color: var(--mute); font-size: 13px; }
+.plats .get:empty { display: none; }
+.plats .file { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 0 12px; align-items: center; width: 100%; min-width: 0; }
+.plats .file .btn { grid-row: span 2; justify-content: center; padding: 0 8px; }
+@media (pointer: coarse) { .plats .file .btn { min-height: 44px; } }
+.plats .file p { font-size: 13px; line-height: 1.45; }
+.plats .meta { color: var(--ink2); }
+.plats .sha { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; color: var(--mute); min-width: 0; }
+.copy { background: none; border: 0; padding: 2px 4px; min-height: 24px; color: var(--ink); font: 500 13px var(--ui); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line2); }
+.copy:hover { text-decoration-color: var(--ink); }
+.guide { margin-top: 18px; font-size: 14px; color: var(--mute); }
+.plats li.yours h3::after { content: "your system"; display: block; font: 400 13px var(--mono); color: var(--amber); margin-top: 6px; }
+.cmd { --fill: var(--bg2); --cut: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 13px 18px; margin-top: 8px; }
+.cmd code { font-size: 14px; }
+.cmd span { font: 400 13px var(--mono); color: var(--amber); }
+.sums { margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--line2); font-size: 15px; color: var(--ink2); }
+.sums code { display: block; margin-top: 6px; color: var(--ink); }
+@media (max-width: 720px) {
+  .plats li { grid-template-columns: minmax(0, 1fr); }
+}

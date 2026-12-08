@@ -1,0 +1,123 @@
+<!--page {"title":"Sign Once docs: keys, account, CLI, builds","desc":"How Sign Once signs with one-time keys, what the account contract does, the companion CLI commands, and how to build and verify.","css":["doc"],"js":["docs"],"current":"/docs","body":"docpage"} -->
+<div class="wrap doc">
+  <nav class="outline" aria-label="On this page">
+    <a href="#start">Start</a>
+    <a href="#keys">One-time keys</a>
+    <a href="#account">The account</a>
+    <a href="#agents">Agent allowances</a>
+    <a href="#guardians">Guardians</a>
+    <a href="#cli">Companion CLI</a>
+    <a href="#build">Build from source</a>
+    <a href="#verify">Verify a download</a>
+  </nav>
+
+  <article>
+    <h1>The <em>docs</em>.</h1>
+    <p class="guide"><a class="textlink" data-guide href="/docs/guide">User guide</a> <a class="textlink" href="/docs/features">Features, screen by screen</a></p>
+
+    <section id="start">
+      <h2>Start</h2>
+      <p>Sign Once is an offline signer and a smart account on Robinhood Chain (chain 4663). The signer never goes online. A second, connected computer relays what it signs.</p>
+      <pre class="cut"><code># keys used, recovery, allowances
+once status &lt;account&gt;
+
+# next key number as a QR
+once nonce &lt;account&gt;
+
+# send a signed action, pay gas
+once relay signed.json</code></pre>
+      <p class="note">The CLI package <code>once-vault</code> is not on npm yet. Until it is, run it from the source tree.</p>
+      <ol>
+        <li>On a computer with no network, install the app and write down the 24 words.</li>
+        <li>On the connected computer, get the account address and fund it.</li>
+        <li>Show the offline app the next-key QR, check the action in words, sign.</li>
+        <li>Scan the signature frames, or carry the file across, and relay it.</li>
+      </ol>
+    </section>
+
+    <section id="keys">
+      <h2>One-time keys</h2>
+      <p>The 24 words derive 1,024 WOTS+ key pairs. Their public-key hashes are the leaves of a Merkle tree, and only its root is stored in the account (an XMSS-style construction).</p>
+      <table>
+        <tbody>
+          <tr><th scope="row">Hash</th><td>keccak256</td></tr>
+          <tr><th scope="row">Winternitz parameter</th><td>w = 16, 67 chains</td></tr>
+          <tr><th scope="row">Keys per root</th><td>1,024 (path of 10 hashes)</td></tr>
+          <tr><th scope="row">Signature</th><td>67 × 32 bytes, plus a 320-byte Merkle path</td></tr>
+          <tr><th scope="row">Standing</th><td>Same family as NIST SP 800-208 (XMSS and LMS). Not a NIST-certified implementation.</td></tr>
+        </tbody>
+      </table>
+      <p>Each action carries the key number, the signature and the path. The contract verifies the signature against the leaf and the leaf against the root, marks the key used and refuses it from then on.</p>
+      <p>The signed message binds the chain id, account address, nonce, deadline, target, value, the hash of the calldata and a gas limit, so a signature cannot be moved to another chain, account or call.</p>
+    </section>
+
+    <section id="account">
+      <h2>The account</h2>
+      <p>Accounts are created by a factory with CREATE2, so the address is known from the first root before anything is deployed. The factory has no owner, no admin and no upgrade path.</p>
+      <table>
+        <thead><tr><th scope="col">Action</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>execute</code></th><td>One call: target, value, data.</td></tr>
+          <tr><th scope="row"><code>executeBatch</code></th><td>Several calls that succeed or fail together.</td></tr>
+          <tr><th scope="row"><code>rotateRoot</code></th><td>Move to a fresh tree. Needed before the current one runs out. The address stays.</td></tr>
+          <tr><th scope="row"><code>setGuardians</code></th><td>Three guardians, threshold two.</td></tr>
+          <tr><th scope="row"><code>grantAllowance</code></th><td>Give an agent address a capped budget.</td></tr>
+          <tr><th scope="row"><code>revokeAllowance</code></th><td>End it with one signature.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="agents">
+      <h2>Agent allowances</h2>
+      <p>You sign once: agent address, token, daily cap, end time and a list of payees. After that the agent spends with its own ordinary key, inside those limits. The contract refuses a payment past the cap, after the end time, to an unlisted payee or after revocation.</p>
+      <pre class="cut"><code># x402 demo, with a refusal at the cap
+once agent</code></pre>
+      <p>The agent key is not post-quantum. Treat the allowance as the amount you can afford to lose.</p>
+    </section>
+
+    <section id="guardians">
+      <h2>Guardians</h2>
+      <p>Optional. Any two of three guardian addresses can start a recovery that proposes a new root. It can finish only after seven days. While it waits, any valid one-time signature from you cancels it.</p>
+      <pre class="cut"><code># alert on recovery, can cancel
+once watch &lt;account&gt;</code></pre>
+    </section>
+
+    <section id="cli">
+      <h2>Companion CLI</h2>
+      <p>The connected half of the setup. It never holds the 24 words.</p>
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>once status</code></th><td>Reads an account: keys used, guardians, pending recovery, allowances.</td></tr>
+          <tr><th scope="row"><code>once nonce</code></th><td>Prints a QR of the next key number and nonce for the offline app.</td></tr>
+          <tr><th scope="row"><code>once relay</code></th><td>Sends a signed action from a file or a scanned QR.</td></tr>
+          <tr><th scope="row"><code>once agent</code></th><td>The x402 demo: pays from an allowance and shows the refusal past the cap.</td></tr>
+          <tr><th scope="row"><code>once watch</code></th><td>Polls the account, alerts when a recovery starts, can submit a pre-signed cancel.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="build">
+      <h2>Build from source</h2>
+      <p>Windows is the system that gets an installer download. macOS and Linux have none yet: build them yourself, or run the release workflow in the repository, which produces a universal .dmg, an AppImage and a .deb with build attestations. <span data-repo>The repository opens at launch.</span></p>
+      <p>You need Node, Rust with cargo, and the Tauri 2 prerequisites for your system.</p>
+      <pre class="cut"><code>cd app
+npm install
+cargo tauri build</code></pre>
+      <p>Installers from the release workflow can be checked against the repository that built them:</p>
+      <pre class="cut"><code>gh attestation verify &lt;file&gt; --repo &lt;owner/repository&gt;</code></pre>
+    </section>
+
+    <section id="verify">
+      <h2>Verify a download</h2>
+      <p>Compare the hash of the file with the matching line in <a data-sums href="#verify">SHA256SUMS</a><span data-sums-state>, which is not on this server yet</span>.</p>
+      <pre class="cut"><code># Windows
+certutil -hashfile &lt;file&gt; SHA256
+# macOS
+shasum -a 256 &lt;file&gt;
+# Linux
+sha256sum &lt;file&gt;</code></pre>
+      <p>The app is not code-signed yet, so Windows SmartScreen warns once. Check the hash first, then choose More info and Run anyway.</p>
+    </section>
+  </article>
+</div>

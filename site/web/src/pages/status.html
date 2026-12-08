@@ -1,0 +1,55 @@
+<!--page {"title":"Sign Once status: fork, contracts, last run","desc":"Health of the local Robinhood Chain fork, contract addresses and the last fork run for this copy of Sign Once.","css":["doc"],"js":["docs"],"current":"/status","body":"docpage"} -->
+<div class="wrap doc">
+  <nav class="outline" aria-label="On this page">
+    <a href="#fork">Fork</a>
+    <a href="#contracts">Contracts</a>
+    <a href="#run">Last fork run</a>
+    <a href="#files">Evidence files</a>
+  </nav>
+
+  <article>
+    <h1>Status, <em>now</em>.</h1>
+
+    <section id="fork">
+      <h2>Fork</h2>
+      <p class="state-line" data-fork-line>Checking the local fork.</p>
+      <p class="note">A local anvil fork of Robinhood Chain on this server. It is not mainnet and its transactions are on no explorer.</p>
+      <button class="btn small cut" type="button" data-recheck>Check again</button>
+    </section>
+
+    <section id="contracts">
+      <h2>Contracts</h2>
+      <table>
+        <tbody data-contracts>
+          <tr><th scope="row">Factory</th><td class="mono">not deployed yet</td></tr>
+          <tr><th scope="row">Demo account</th><td class="mono">not deployed yet</td></tr>
+          <tr><th scope="row">Mainnet</th><td>Nothing is deployed.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="run">
+      <h2>Last fork run</h2>
+      <p data-run-line>No fork run on this server yet.</p>
+      <table class="tests">
+        <thead><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Gas</th></tr></thead>
+        <tbody data-run-rows></tbody>
+      </table>
+    </section>
+
+    <section id="files">
+      <h2>Evidence files</h2>
+      <table>
+        <thead><tr><th scope="col">File</th><th scope="col">What it is</th><th scope="col">Here</th></tr></thead>
+        <tbody data-files>
+          <tr data-file="forkRun" data-href="/data/fork-run.json"><th scope="row"><code>data/fork-run.json</code></th><td>Every transaction of the fork run with its gas.</td><td>checking</td></tr>
+          <tr data-file="gas" data-href="/docs/gas.md"><th scope="row"><code>docs/gas.md</code></th><td>Gas per action, from the fork run and the Foundry tests.</td><td>checking</td></tr>
+          <tr data-file="testForge" data-href="/docs/test-output-forge.txt"><th scope="row"><code>docs/test-output-forge.txt</code></th><td>Contract test output.</td><td>checking</td></tr>
+          <tr data-file="testNpm" data-href="/docs/test-output-npm.txt"><th scope="row"><code>docs/test-output-npm.txt</code></th><td>SDK and CLI test output.</td><td>checking</td></tr>
+          <tr data-file="abi" data-href="/data/abi.json"><th scope="row"><code>data/abi.json</code></th><td>Contract interfaces.</td><td>checking</td></tr>
+          <tr data-file="sdk" data-href="/sdk/dist/once-sdk.js"><th scope="row"><code>sdk/dist/once-sdk.js</code></th><td>The signing library the browser demo uses.</td><td>checking</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </article>
+</div>

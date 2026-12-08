@@ -1,0 +1,38 @@
+[workspace]
+members = ["core"]
+resolver = "2"
+
+[package]
+name = "sign-once"
+version = "0.1.0"
+description = "Sign Once: the offline signer. No network access, by design."
+authors = ["Sign Once"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "sign_once_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+# Deliberately short. Nothing here opens a socket: no http, websocket, updater, shell or opener crates.
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sign-once-core = { path = "core" }
+
+# Native "Save as" dialog on Windows and macOS. On Linux the file goes to ~/Documents/SignOnce instead:
+# rfd's GTK backend pins gtk 0.18 while Tauri 2.13 needs 0.19.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+rfd = { version = "0.15", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

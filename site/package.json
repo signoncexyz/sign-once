@@ -1,0 +1,25 @@
+{
+  "name": "sign-once-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server/serve.mjs",
+    "fork": "node server/fork.mjs",
+    "build": "node scripts/build-web.mjs",
+    "fixtures": "node scripts/check-fixtures.mjs",
+    "outsider": "node test/outsider.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5",
+    "@fontsource-variable/geist-mono": "^5",
+    "@fontsource/instrument-serif": "^5",
+    "esbuild": "^0.24.2",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.4",
+    "lighthouse": "^12.8.2",
+    "playwright-core": "^1.49",
+    "qrcode-generator": "^1.4.4",
+    "three": "^0.170.0"
+  }
+}
