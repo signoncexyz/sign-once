@@ -336,3 +336,8 @@ input[type="range"]:disabled { cursor: default; opacity: .55; }
   .last-copy { order: 2; padding: 0 0 64px; }
   .last-stage { order: 1; min-height: 340px; margin-right: 0; margin-top: 40px; }
 }
+
+/* demo film */
+.demo-film { margin: 0; }
+.demo-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(255, 255, 255, 0.12); }
+.demo-film figcaption { margin-top: 12px; font-size: 13px; color: var(--ink2); }
