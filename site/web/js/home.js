@@ -169,7 +169,7 @@ const bind = async () => {
   const win = d.downloads.files.some((f) => f.os === "win");
   rel.textContent = `Sign Once ${d.downloads.version || "0.1.0"}, ${win ? "free download" : "installer in build"}`;
   mark(rel, !win, "installer pending");
-  if (FLAGS.repoPublic) $("[data-repo]").innerHTML = 'Read them at <a href="https://github.com/signoncexyz">github.com/signoncexyz</a>.';
+  if (FLAGS.repoPublic) $("[data-repo]").innerHTML = 'Read them at <a href="https://github.com/signoncexyz/sign-once">github.com/signoncexyz/sign-once</a>.';
 
   // evidence links
   const ev = { run: [d.manifest.forkRun, "/data/fork-run.json"], forge: [d.manifest.testForge, "/docs/test-output-forge.txt"], npm: [d.manifest.testNpm, "/docs/test-output-npm.txt"], gas: [d.manifest.gas, "/docs/gas.md"] };

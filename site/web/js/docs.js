@@ -23,7 +23,7 @@ async function main() {
   const d = await loadData();
   bindGuide(d);
 
-  if (FLAGS.repoPublic) $$("[data-repo]").forEach((el) => { el.innerHTML = '<a href="https://github.com/signoncexyz">github.com/signoncexyz</a>'; });
+  if (FLAGS.repoPublic) $$("[data-repo]").forEach((el) => { el.innerHTML = 'The source is public: <a href="https://github.com/signoncexyz/sign-once">github.com/signoncexyz/sign-once</a>.'; });
   for (const a of $$("[data-sums]")) {
     if (d.downloads.sums) {
       a.href = "/dl/SHA256SUMS";
@@ -46,7 +46,10 @@ async function main() {
         cell.textContent = !hit.length ? "no matching test" : bad ? `${bad} of ${hit.length} fail` : `${hit.length} pass`;
         cell.className = !hit.length ? "" : bad ? "fail" : "pass";
       }
-      $("[data-test-note]").innerHTML = `Counted from <a href="/docs/test-output-forge.txt">docs/test-output-forge.txt</a> by matching test names: ${results.filter((r) => r.ok).length} passing, ${results.filter((r) => !r.ok).length} failing in the file.`;
+      // forge's own summary line; it counts the invariant suite as one test, the name list shows each invariant
+      const sum = text.match(/(\d+) tests passed, (\d+) failed/);
+      const total = sum ? ` Forge's own summary: ${sum[1]} tests passed, ${sum[2]} failed (the three invariants count as one test there).` : "";
+      $("[data-test-note]").innerHTML = `Counted from <a href="/docs/test-output-forge.txt">docs/test-output-forge.txt</a> by matching test names: ${results.filter((r) => r.ok).length} passing, ${results.filter((r) => !r.ok).length} failing in the file.${total}`;
     } else {
       mark(tests, true, "test output pending");
     }

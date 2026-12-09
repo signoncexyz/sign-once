@@ -5,7 +5,7 @@
 // Flip these when they become true (see LARP-AUDIT.md).
 export const FLAGS = {
   npmPublished: false,  // `npx once-vault` works from the npm registry
-  repoPublic: false,    // github.com/signoncexyz holds the source
+  repoPublic: true,     // github.com/signoncexyz holds the source
   ca: "",               // token contract address, empty until launch
   buyUrl: "",
   perkLive: false,      // relayed actions for holders
@@ -74,6 +74,7 @@ export function normaliseRun(raw) {
     at: raw.at || raw.ranAt || raw.date || null,
     account: raw.account || raw.accountAddress || null,
     factory: raw.factory || raw.factoryAddress || raw.contracts?.factory || null,
+    implementation: raw.implementation || raw.contracts?.implementation || null,
     contracts: raw.contracts || null,
     leaves: raw.accountTree?.leaves ?? null,
     txs: list,

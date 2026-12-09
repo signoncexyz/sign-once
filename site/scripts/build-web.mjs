@@ -18,7 +18,7 @@ if (FLAGS.ca) header = header.replace(/<span class="mono" data-ca>.*<\/span><\/s
 if (FLAGS.ca && FLAGS.buyUrl) header = header.replace('<button class="btn small cut" type="button" data-buy disabled>Buy</button>', `<a class="btn small cut" data-buy href="${FLAGS.buyUrl}" rel="noopener" target="_blank">Buy</a>`);
 const footer = read("src/partials/footer.html");
 const vars = {
-  CA_LABEL: brand.ca_label, X: `https://x.com/${brand.x_handle}`, GITHUB: `https://github.com/${brand.github_org}`,
+  CA_LABEL: brand.ca_label, X: `https://x.com/${brand.x_handle}`, GITHUB: brand.github_url || `https://github.com/${brand.github_org}`,
   EXPLORER: brand.chain.explorer, DOMAIN: brand.domain,
 };
 const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? m);

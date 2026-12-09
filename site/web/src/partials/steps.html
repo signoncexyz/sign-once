@@ -65,7 +65,7 @@
             <p class="pic-bar">PowerShell</p>
             <pre><span>PS&gt; <b class="type">Get-FileHash .\Sign-Once_0.1.0_x64_en-US.msi</b></span><span class="mute">Algorithm  Hash</span><span class="out">SHA256     <em data-op-hash-up>loading</em></span></pre>
             <p class="pic-bar">Linux shell</p>
-            <pre><span>$ <b class="type">sha256sum Sign-Once_0.1.0_x64_en-US.msi</b></span></pre>
+            <pre><span>$ <b class="type">sha256sum Sign-Once_0.1.0_amd64.AppImage</b></span></pre>
           </div>
           <p class="pic-note">Illustration of the terminal. The hash is the real one from the manifest.</p>
         </div>
@@ -91,17 +91,23 @@
   </div>
 
   <div class="op-panel op-wait" role="tabpanel" id="op-linux" aria-labelledby="op-t-linux" hidden>
-    <p class="op-big">AppImage and .deb coming with the next build.</p>
-    <p class="dim">There is no Linux file on this server yet, so there is no button for one. The guide describes both packages and what they will need.</p>
+    <p class="op-big">AppImage or .deb, 64-bit.</p>
+    <pre class="cut"><code>sha256sum Sign-Once_0.1.0_amd64.AppImage
+chmod +x Sign-Once_0.1.0_amd64.AppImage
+./Sign-Once_0.1.0_amd64.AppImage
+# or
+sudo apt install ./Sign-Once_0.1.0_amd64.deb</code></pre>
+    <p class="dim">Needs WebKitGTK 4.1 (libwebkit2gtk-4.1-0). Compare the hash with the line in SHA256SUMS before you run it.</p>
     <p><a class="textlink" href="/docs/guide#2-install">Linux notes in the guide</a></p>
   </div>
 
   <div class="op-panel op-wait" role="tabpanel" id="op-mac" aria-labelledby="op-t-mac" hidden>
-    <p class="op-big">From source now, signed download at public release.</p>
-    <pre class="cut"><code>git clone &lt;repository&gt;
+    <p class="op-big">No macOS download. Build it from source.</p>
+    <pre class="cut"><code>git clone https://github.com/signoncexyz/sign-once.git
+cd sign-once
 npm install
 cd app &amp;&amp; npx tauri build --target universal-apple-darwin</code></pre>
-    <p class="dim">Needs the Xcode command line tools and Rust. <span data-repo-note>The source repository is not public yet.</span></p>
+    <p class="dim">Needs the Xcode command line tools and Rust. <span data-repo-note>Source: <a href="https://github.com/signoncexyz/sign-once">github.com/signoncexyz/sign-once</a>.</span></p>
     <p><a class="textlink" href="/docs/guide#2-install">Build steps in the guide</a></p>
   </div>
   </div>

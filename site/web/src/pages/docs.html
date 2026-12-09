@@ -99,13 +99,11 @@ once watch &lt;account&gt;</code></pre>
 
     <section id="build">
       <h2>Build from source</h2>
-      <p>Windows is the system that gets an installer download. macOS and Linux have none yet: build them yourself, or run the release workflow in the repository, which produces a universal .dmg, an AppImage and a .deb with build attestations. <span data-repo>The repository opens at launch.</span></p>
+      <p>Windows (.msi, setup .exe, portable .exe) and Linux (AppImage, .deb) have downloads. macOS has none: build it yourself on a Mac. <span data-repo>The source is public: <a href="https://github.com/signoncexyz/sign-once">github.com/signoncexyz/sign-once</a>.</span></p>
       <p>You need Node, Rust with cargo, and the Tauri 2 prerequisites for your system.</p>
       <pre class="cut"><code>cd app
 npm install
 cargo tauri build</code></pre>
-      <p>Installers from the release workflow can be checked against the repository that built them:</p>
-      <pre class="cut"><code>gh attestation verify &lt;file&gt; --repo &lt;owner/repository&gt;</code></pre>
     </section>
 
     <section id="verify">

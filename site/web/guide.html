@@ -37,7 +37,7 @@
     </nav>
     <span class="icons">
       <a href="https://x.com/signonce" rel="noopener" target="_blank" aria-label="Sign Once on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a>
-      <a href="https://github.com/signoncexyz" rel="noopener" target="_blank" aria-label="Sign Once on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.900-1.300 2.7-1 2.7-1 .5 1.300.2 2.300.1 2.6a3.900 3.900 0 0 1 1 2.7c0 3.900-2.300 4.7-4.600 5 .4.3.7.900.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+      <a href="https://github.com/signoncexyz/sign-once" rel="noopener" target="_blank" aria-label="Sign Once on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.900-1.300 2.7-1 2.7-1 .5 1.300.2 2.300.1 2.6a3.900 3.900 0 0 1 1 2.7c0 3.900-2.300 4.7-4.600 5 .4.3.7.900.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
     </span>
     <a class="btn small cut ghost" href="/app">Try it in the browser</a>
     <a class="btn small cut primary" href="/#download">Download</a>
@@ -51,7 +51,7 @@
         <a href="/docs" aria-current="page">Docs</a>
         <a href="/app">Try it in the browser</a>
         <a href="https://x.com/signonce" rel="noopener" target="_blank">Sign Once on X</a>
-        <a href="https://github.com/signoncexyz" rel="noopener" target="_blank">GitHub</a>
+        <a href="https://github.com/signoncexyz/sign-once" rel="noopener" target="_blank">GitHub</a>
         <span>Contract address appears here at launch. Buy opens then.</span>
       </nav>
     </details>
@@ -74,16 +74,15 @@
 <p><strong>Windows.</strong> Download <code>Sign-Once_&lt;version&gt;_x64_en-US.msi</code> (per-user: no administrator needed, installs into <code>%LOCALAPPDATA%\Programs\Sign Once</code>), or <code>Sign-Once_&lt;version&gt;_x64-setup.exe</code>, or the <code>-portable.exe</code> (one file, no install). Double-click it. The installers are not code-signed yet, so Windows SmartScreen may say &quot;Windows protected your PC&quot;: choose <strong>More info, Run anyway</strong> <em>after</em> you verified the SHA256 in section 3. To uninstall, use Windows Settings, Apps. Uninstalling does <strong>not</strong> delete your encrypted vault (it holds your keys); that stays in the app data folder until you use <strong>Settings, Wipe this computer</strong>.</p>
 <p>Silent install for scripts or a locked-down machine: <code>msiexec /i Sign-Once_&lt;version&gt;_x64_en-US.msi /qn</code>.</p>
 <p><strong>Linux.</strong> <code>Sign-Once_&lt;version&gt;_amd64.AppImage</code>: <code>chmod +x</code> it and run it (needs WebKitGTK 4.1: <code>libwebkit2gtk-4.1-0</code>). Or <code>sudo apt install ./Sign-Once_&lt;version&gt;_amd64.deb</code>. Linux has no native Save dialog: &quot;Save signed file&quot; writes to <code>~/Documents/SignOnce/</code> and shows the path.</p>
-<p><strong>macOS.</strong> The site shows &quot;macOS build: from source now, signed download at public release&quot;. Build it yourself: <code>git clone</code>, <code>npm install</code>, <code>cd app &amp;&amp; npx tauri build --target universal-apple-darwin</code> (needs Xcode command line tools and Rust). A signed, notarised <code>.dmg</code> with a build attestation comes with the public release.</p>
+<p><strong>macOS.</strong> There is no macOS download. Build it yourself: <code>git clone</code>, <code>npm install</code>, <code>cd app &amp;&amp; npx tauri build --target universal-apple-darwin</code> (needs Xcode command line tools and Rust). The build is not signed or notarised by Apple, so macOS asks before the first start.</p>
 <p><strong>The <code>once</code> command (online computer).</strong> <code>node cli/dist/once.mjs --help</code> lists everything. It is a single file with no install-time dependencies.</p>
 <h2 id="3-verify-the-download">3. Verify the download</h2>
 <p>Two independent checks. Do both; they take a minute.</p>
 <p><strong>a) The SHA256 of the file.</strong> Every download on the site has its hash next to it (and in <code>SHA256SUMS</code>). Compute yours and compare:</p>
 <pre class="cut" tabindex="0"><code>Windows (PowerShell)   Get-FileHash .\Sign-Once_0.1.0_x64_en-US.msi -Algorithm SHA256
-Linux                  sha256sum Sign-Once_0.1.0_amd64.AppImage
-macOS                  shasum -a 256 Sign-Once_0.1.0_universal.dmg</code></pre>
+Linux                  sha256sum Sign-Once_0.1.0_amd64.AppImage</code></pre>
 <p>All characters must match. If one differs, do not run the file. Better still, compare against the hash on a <em>second</em> device that reached the site separately.</p>
-<p><strong>b) &quot;Prove it's offline&quot;, inside the app.</strong> Open <strong>Settings</strong> and press <strong>Run the check</strong>. The app tries three real connections to the internet right now (a fetch, a WebSocket and a beacon). All three must say <strong>BLOCKED by the CSP</strong>. The same page shows the exact content security policy the window enforces (<code>connect-src ipc: http://ipc.localhost</code>: nothing else) and the short list of things the app is allowed to do (read and write its one vault file, build the key tree, save a file you chose). It lists what it cannot do: open a connection, run another program, open a link, read other files, check for updates. This is a check the app runs on itself; the tests in <code>docs/test-output-e2e-app.txt</code> run it on the installed Windows build.</p>
+<p><strong>b) &quot;Prove it's offline&quot;, inside the app.</strong> Open <strong>Settings</strong> and press <strong>Run the check</strong>. The app tries three real connections to the internet right now (a fetch, a WebSocket and a beacon). All three must say <strong>BLOCKED by the CSP</strong>. The same page shows the exact content security policy the window enforces (<code>connect-src ipc: http://ipc.localhost</code>: nothing else) and the short list of things the app is allowed to do (read and write its one vault file, build the key tree, save a file you chose). It lists what it cannot do: open a connection, run another program, open a link, read other files, check for updates. This is a check the app runs on itself; the tests in <code>docs/test-output-e2e-app.txt</code> (part 4) run it on the built Windows app.</p>
 <h2 id="4-first-run-create-your-seed">4. First run: create your seed</h2>
 <ol><li>Start the app. On a new computer it shows the welcome screen. Press <strong>Create</strong>.</li><li><strong>Write down the 24 words</strong>, in order, on paper. They are shown once and are never stored in readable form. Whoever has them controls the account.</li><li><strong>Prove you wrote them</strong>: type the three words the app asks for (for example numbers 4, 11, 19). A wrong word is refused.</li><li><strong>Choose a password</strong> (at least 10 characters). It encrypts the vault file on this computer. It is <em>not</em> your recovery: the words are.</li><li>The app builds your tree of <strong>1,024 one-time keys</strong> (about a second on the installed app). You land on <strong>Accounts</strong>.</li></ol>
 <p>Your account address appears under <strong>Accounts</strong> once a network with a factory is chosen (Settings, Network). The <strong>tree root</strong> and <strong>public seed</strong> shown there are public; neither can sign anything.</p>
@@ -133,7 +132,7 @@ npm run fork                 # anvil fork of Robinhood Chain on :8590 (read-only
     <nav aria-label="Footer">
       <a href="/docs">Docs</a>
       <a href="/download">Download</a>
-      <a href="https://github.com/signoncexyz" rel="noopener" target="_blank">GitHub</a>
+      <a href="https://github.com/signoncexyz/sign-once" rel="noopener" target="_blank">GitHub</a>
       <a href="https://x.com/signonce" rel="noopener" target="_blank">X</a>
       <a href="/security">Security</a>
       <a href="/status">Status</a>

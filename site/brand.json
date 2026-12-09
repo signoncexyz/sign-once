@@ -28,6 +28,7 @@
   "x_handle": "signonce",
   "npm": "once-vault",
   "github_org": "signoncexyz",
+  "github_url": "https://github.com/signoncexyz/sign-once",
   "ca": "",
   "ca_label": "Contract address appears here at launch",
   "palette": {

@@ -50,7 +50,7 @@ function buttons() {
 async function start() {
   buttons();
   const data = await loadData();
-  run = data.run.factory ? data.run : null;   // the demo needs the factory address, not the list of steps
+  run = data.run.factory && data.run.implementation ? data.run : null; // the demo needs the factory and implementation addresses, not the list of steps
   const status = await fetch("/api/status").then((r) => r.json()).catch(() => ({ fork: { up: false } }));
   fork = status.fork;
   const f = $("[data-st-fork]");
@@ -93,7 +93,7 @@ async function build(list) {
   account = null; deployed = false; action = null; signed = null; relayed = false;
   $("[data-root]").textContent = tree.root;
   if (run?.factory) {
-    account = await sdk.predictAccount(run.factory, tree.root);
+    account = await sdk.predictAccount(run.factory, run.implementation, tree);
     $("[data-address]").textContent = account;
     await refreshAccount();
   } else {
@@ -114,15 +114,13 @@ async function refreshAccount() {
   const eth = Number(BigInt(bal) / 10n ** 12n) / 1e6;
   $("[data-deployed]").textContent = `${deployed ? "created" : "not created yet"}, ${eth} ETH`;
   if (deployed) {
-    const used = await nonce();
+    const used = await nextFreeLeaf();
     $("[data-keys]").textContent = `${(1024 - used).toLocaleString("en-US")} of 1,024`;
   }
 }
-const nonce = async () => {
-  if (!deployed) return 0;
-  const r = await rpc("eth_call", [{ to: account, data: "0xaffed0e0" }, "latest"]); // nonce()
-  return Number(BigInt(r));
-};
+const view = async (selector) => Number(BigInt(await rpc("eth_call", [{ to: account, data: selector }, "latest"])));
+const nonce = async () => (deployed ? view("0xaffed0e0") : 0); // nonce(): owner actions so far
+const nextFreeLeaf = async () => (deployed ? view("0x31b3fc54") : 0); // nextFreeLeaf(): lowest unused one-time key
 
 $("[data-new]").addEventListener("click", guard("seed", async () => {
   const list = await sdk.newWords();
@@ -165,8 +163,8 @@ $("[data-restore-go]").addEventListener("click", guard("seed", async () => {
 
 // ---------------------------------------------------------------- 2. account
 $("[data-create]").addEventListener("click", guard("account", async () => {
-  const tx = await sdk.encodeCreate(run.factory, tree.root);
-  const r = await post("/api/relay", { to: tx.to || run.factory, data: tx.data || tx });
+  const tx = await sdk.encodeCreate(run.factory, tree);
+  const r = await post("/api/relay", { to: tx.to, data: tx.data });
   if (r.status !== 1) throw new Error("The factory refused: " + r.hash);
   await refreshAccount();
   msg("account", `Created on the fork. Gas ${r.gasUsed.toLocaleString("en-US")}, tx ${short(r.hash)}.`);
@@ -188,9 +186,9 @@ $("[data-action]").addEventListener("submit", guard("action", async () => {
   const to = $("#to").value.trim();
   if (!/^0x[0-9a-fA-F]{40}$/.test(to)) throw new Error("The recipient is not an address.");
   const value = toWei($("#amount").value.trim());
-  const leaf = account && fork.up ? await nonce() : 0;
+  const [n, leaf] = account && fork.up ? await Promise.all([nonce(), nextFreeLeaf()]) : [0, 0];
   const deadline = Math.floor(Date.now() / 1000) + 3600;
-  action = { chainId: CHAIN_ID, account, nonce: leaf, leaf, deadline, to, target: to, value, data: "0x" };
+  action = { chainId: CHAIN_ID, account, nonce: n, leaf, deadline, target: to, value, data: "0x" };
   signed = null; relayed = false; stopFrames?.(); $("[data-out]").hidden = true;
   const d = await sdk.describe({ to, value, data: "0x" });
   $("[data-d-title]").textContent = d.title;
@@ -243,7 +241,7 @@ $("[data-save]").addEventListener("click", () => {
 // ---------------------------------------------------------------- 5. relay
 const sendSigned = async () => {
   const tx = await sdk.relayTx(signed);
-  return post("/api/relay", { to: tx.to || account, data: tx.data });
+  return post("/api/relay", { to: tx.to, data: tx.data });
 };
 $("[data-relay]").addEventListener("click", guard("relay", async () => {
   if (!deployed) throw new Error("Create the account on the fork first.");

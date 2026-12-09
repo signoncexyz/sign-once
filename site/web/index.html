@@ -37,7 +37,7 @@
     </nav>
     <span class="icons">
       <a href="https://x.com/signonce" rel="noopener" target="_blank" aria-label="Sign Once on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></a>
-      <a href="https://github.com/signoncexyz" rel="noopener" target="_blank" aria-label="Sign Once on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.900-1.300 2.7-1 2.7-1 .5 1.300.2 2.300.1 2.6a3.900 3.900 0 0 1 1 2.7c0 3.900-2.300 4.7-4.600 5 .4.3.7.900.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+      <a href="https://github.com/signoncexyz/sign-once" rel="noopener" target="_blank" aria-label="Sign Once on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.900-1.300 2.7-1 2.7-1 .5 1.300.2 2.300.1 2.6a3.900 3.900 0 0 1 1 2.7c0 3.900-2.300 4.7-4.600 5 .4.3.7.900.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
     </span>
     <a class="btn small cut ghost" href="/app">Try it in the browser</a>
     <a class="btn small cut primary" href="/#download">Download</a>
@@ -51,7 +51,7 @@
         <a href="/docs">Docs</a>
         <a href="/app">Try it in the browser</a>
         <a href="https://x.com/signonce" rel="noopener" target="_blank">Sign Once on X</a>
-        <a href="https://github.com/signoncexyz" rel="noopener" target="_blank">GitHub</a>
+        <a href="https://github.com/signoncexyz/sign-once" rel="noopener" target="_blank">GitHub</a>
         <span>Contract address appears here at launch. Buy opens then.</span>
       </nav>
     </details>
@@ -604,10 +604,11 @@ sudo apt install ./Sign-Once_0.1.0_amd64.deb</code></pre>
 
   <div class="op-panel op-wait" role="tabpanel" id="op-mac" aria-labelledby="op-t-mac" hidden>
     <p class="op-big">No macOS download. Build it from source.</p>
-    <pre class="cut"><code>git clone &lt;repository&gt;
+    <pre class="cut"><code>git clone https://github.com/signoncexyz/sign-once.git
+cd sign-once
 npm install
 cd app &amp;&amp; npx tauri build --target universal-apple-darwin</code></pre>
-    <p class="dim">Needs the Xcode command line tools and Rust. <span data-repo-note>The source repository is not public yet.</span></p>
+    <p class="dim">Needs the Xcode command line tools and Rust. <span data-repo-note>Source: <a href="https://github.com/signoncexyz/sign-once">github.com/signoncexyz/sign-once</a>.</span></p>
     <p><a class="textlink" href="/docs/guide#2-install">Build steps in the guide</a></p>
   </div>
   </div>
@@ -636,7 +637,7 @@ cd app &amp;&amp; npx tauri build --target universal-apple-darwin</code></pre>
         <li><h3>Pull the plug</h3><p>Use a computer in airplane mode, or one that never goes online. Create, sign and show the QR. Nothing asks for a network.</p></li>
         <li><h3>Prove it's offline</h3><p>In the app, Settings has a button that tries three network calls while your Wi-Fi is on and shows each one blocked by the app's own policy. That is the screen on the left.</p></li>
         <li><h3>Watch it with a firewall</h3><p>Open Resource Monitor, Network tab, and use the app for a while. It should never appear in the list.</p></li>
-        <li><h3>Read the source</h3><p>Contracts, SDK, CLI and app are MIT. <span data-repo>The public repository opens at launch.</span></p></li>
+        <li><h3>Read the source</h3><p>Contracts, SDK, CLI and app are MIT. <span data-repo>Read them at <a href="https://github.com/signoncexyz/sign-once">github.com/signoncexyz/sign-once</a>.</span></p></li>
       </ol>
       <div class="prose">
         <p>The end-to-end run uses a local anvil fork of Robinhood Chain, not mainnet. It created an account, sent, batched and moved a stock token, let an agent pay twice and saw the contract <a data-ev="run" href="/status">refuse the third payment</a>.</p>
@@ -740,7 +741,7 @@ cd app &amp;&amp; npx tauri build --target universal-apple-darwin</code></pre>
     <nav aria-label="Footer">
       <a href="/docs">Docs</a>
       <a href="/download">Download</a>
-      <a href="https://github.com/signoncexyz" rel="noopener" target="_blank">GitHub</a>
+      <a href="https://github.com/signoncexyz/sign-once" rel="noopener" target="_blank">GitHub</a>
       <a href="https://x.com/signonce" rel="noopener" target="_blank">X</a>
       <a href="/security">Security</a>
       <a href="/status">Status</a>
