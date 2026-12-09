@@ -8,6 +8,17 @@ before you sign, and unknown calls show a red warning.
 
 Site: https://signonce.xyz
 
+## Deployed (Robinhood Chain mainnet, chain id 4663)
+
+| Contract | Address |
+|---|---|
+| OnceFactory | [`0x5Af7a1510cFf3dd8683054F5049740D828A7f3A3`](https://robinhoodchain.blockscout.com/address/0x5Af7a1510cFf3dd8683054F5049740D828A7f3A3) |
+| OnceAccount (implementation) | [`0x16218a241951F12242f6Ad8D8b823CcdDd6Feb00`](https://robinhoodchain.blockscout.com/address/0x16218a241951F12242f6Ad8D8b823CcdDd6Feb00) |
+
+Deploy tx [`0xe112d9b9…0cbb`](https://robinhoodchain.blockscout.com/tx/0xe112d9b9848d9953415ec43fbdc9796021dccc6c6732f0c49ccb91803b550cbb),
+block 133839413, built with solc 0.8.28 (optimizer 10000 runs, evm cancun) from `contracts/`. No owner, no admin, no upgrade
+path. No external audit yet. Values also in `data/mainnet.json` and `config/networks.json`.
+
 ## Layout
 
 | Path | What |
