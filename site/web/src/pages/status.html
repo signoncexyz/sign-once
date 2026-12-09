@@ -1,6 +1,7 @@
-<!--page {"title":"Sign Once status: fork, contracts, last run","desc":"Health of the local Robinhood Chain fork, contract addresses and the last fork run for this copy of Sign Once.","css":["doc"],"js":["docs"],"current":"/status","body":"docpage"} -->
+<!--page {"title":"Sign Once status: mainnet contracts, fork, last run","desc":"The Sign Once contracts on Robinhood Chain mainnet with a live code-size read, the health of the local fork and the last fork run.","css":["doc"],"js":["docs"],"current":"/status","body":"docpage"} -->
 <div class="wrap doc">
   <nav class="outline" aria-label="On this page">
+    <a href="#mainnet">Mainnet</a>
     <a href="#fork">Fork</a>
     <a href="#contracts">Contracts</a>
     <a href="#run">Last fork run</a>
@@ -10,20 +11,39 @@
   <article>
     <h1>Status, <em>now</em>.</h1>
 
+    <section id="mainnet">
+      <h2>Mainnet</h2>
+      <p class="state-line up" data-mn-line>Live on Robinhood Chain.</p>
+      <p class="note">The contracts below were deployed on {{MN_DATE}}. The code size is read from the public Robinhood Chain RPC by this server (eth_getCode, read only).</p>
+      <table>
+        <tbody>
+          <tr><th scope="row">Network</th><td>Robinhood Chain mainnet, chain id 4663</td></tr>
+          <tr><th scope="row">Factory</th><td><code class="mono">{{MN_FACTORY}}</code> <a href="{{MN_EXPLORER}}/address/{{MN_FACTORY}}" rel="noopener" target="_blank">Explorer</a> <button class="copy" type="button" data-copy="{{MN_FACTORY}}">Copy</button><br><span class="mono" data-mn-code="factory">code size: reading it from the chain</span></td></tr>
+          <tr><th scope="row">Account implementation</th><td><code class="mono">{{MN_IMPL}}</code> <a href="{{MN_EXPLORER}}/address/{{MN_IMPL}}" rel="noopener" target="_blank">Explorer</a> <button class="copy" type="button" data-copy="{{MN_IMPL}}">Copy</button><br><span class="mono" data-mn-code="implementation">code size: reading it from the chain</span></td></tr>
+          <tr><th scope="row">Deploy transaction</th><td><code class="mono">{{MN_TX}}</code> <a href="{{MN_EXPLORER}}/tx/{{MN_TX}}" rel="noopener" target="_blank">Explorer</a></td></tr>
+          <tr><th scope="row">Block and gas</th><td>Block {{MN_BLOCK}}, gas {{MN_GAS}}, status 1 (success), {{MN_DATE}}</td></tr>
+          <tr><th scope="row">Compiler</th><td>{{MN_COMPILER}}</td></tr>
+          <tr><th scope="row">Source</th><td data-mn-verify>{{MN_VERIFY}}</td></tr>
+          <tr><th scope="row">Owner</th><td>{{MN_OWNER}}</td></tr>
+          <tr><th scope="row">Audit</th><td>None yet. See <a href="/security#audit">security</a>.</td></tr>
+        </tbody>
+      </table>
+      <button class="btn small cut" type="button" data-mn-recheck>Check again</button>
+    </section>
+
     <section id="fork">
       <h2>Fork</h2>
       <p class="state-line" data-fork-line>Checking the local fork.</p>
-      <p class="note">A local anvil fork of Robinhood Chain on this server. It is not mainnet and its transactions are on no explorer.</p>
+      <p class="note">A local anvil fork of Robinhood Chain on this server, used for the recorded runs and the browser demo. Its transactions are on no explorer.</p>
       <button class="btn small cut" type="button" data-recheck>Check again</button>
     </section>
 
     <section id="contracts">
-      <h2>Contracts</h2>
+      <h2>Contracts on the fork</h2>
       <table>
         <tbody data-contracts>
-          <tr><th scope="row">Factory</th><td class="mono">not deployed yet</td></tr>
-          <tr><th scope="row">Demo account</th><td class="mono">not deployed yet</td></tr>
-          <tr><th scope="row">Mainnet</th><td>Nothing is deployed.</td></tr>
+          <tr><th scope="row">Factory on the fork</th><td class="mono">no fork run on this server yet</td></tr>
+          <tr><th scope="row">Demo account on the fork</th><td class="mono">no fork run on this server yet</td></tr>
         </tbody>
       </table>
     </section>

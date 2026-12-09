@@ -4,6 +4,7 @@
     <a href="#start">Start</a>
     <a href="#keys">One-time keys</a>
     <a href="#account">The account</a>
+    <a href="#deployed">Deployed</a>
     <a href="#agents">Agent allowances</a>
     <a href="#guardians">Guardians</a>
     <a href="#cli">Companion CLI</a>
@@ -65,6 +66,25 @@ once relay signed.json</code></pre>
           <tr><th scope="row"><code>revokeAllowance</code></th><td>End it with one signature.</td></tr>
         </tbody>
       </table>
+    </section>
+
+    <section id="deployed">
+      <h2>Deployed</h2>
+      <p>The factory and the account implementation are live on Robinhood Chain mainnet. There is no owner, no admin key and no upgrade path, and there has been no external audit.</p>
+      <table>
+        <tbody>
+          <tr><th scope="row">Network</th><td>Robinhood Chain mainnet, chain id 4663</td></tr>
+          <tr><th scope="row">Factory</th><td><code class="mono">{{MN_FACTORY}}</code> <a href="{{MN_EXPLORER}}/address/{{MN_FACTORY}}" rel="noopener" target="_blank">Explorer</a> <button class="copy" type="button" data-copy="{{MN_FACTORY}}">Copy</button></td></tr>
+          <tr><th scope="row">Account implementation</th><td><code class="mono">{{MN_IMPL}}</code> <a href="{{MN_EXPLORER}}/address/{{MN_IMPL}}" rel="noopener" target="_blank">Explorer</a> <button class="copy" type="button" data-copy="{{MN_IMPL}}">Copy</button></td></tr>
+          <tr><th scope="row">Deploy transaction</th><td><code class="mono">{{MN_TX}}</code> <a href="{{MN_EXPLORER}}/tx/{{MN_TX}}" rel="noopener" target="_blank">Explorer</a></td></tr>
+          <tr><th scope="row">Block and gas</th><td>Block {{MN_BLOCK}}, gas {{MN_GAS}}, status 1 (success), {{MN_DATE}}</td></tr>
+          <tr><th scope="row">Compiler</th><td>{{MN_COMPILER}}</td></tr>
+          <tr><th scope="row">Source</th><td data-mn-verify>{{MN_VERIFY}}</td></tr>
+          <tr><th scope="row">Owner</th><td>{{MN_OWNER}}</td></tr>
+          <tr><th scope="row">Audit</th><td>None yet. See <a href="/security#audit">security</a>.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Anyone can read these on the explorer. The live code-size check is on the <a href="/status#mainnet">status page</a>.</p>
     </section>
 
     <section id="agents">

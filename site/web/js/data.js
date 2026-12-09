@@ -9,6 +9,7 @@ export const FLAGS = {
   ca: "",               // token contract address, empty until launch
   buyUrl: "",
   perkLive: false,      // relayed actions for holders
+  mainnet: null,        // data/mainnet.json once loaded (loadData): the contracts live on Robinhood Chain; null while unknown
 };
 export const TARGET_GAS = 300000; // brand.json: "about 300k per action" (a target, not a measurement)
 
@@ -16,20 +17,35 @@ let cache;
 export function loadData() {
   cache ||= (async () => {
     const manifest = await fetch("/api/manifest").then((r) => r.json()).catch(() => ({ downloads: [] }));
-    const [run, gasText] = await Promise.all([
+    const [run, gasText, mainnet] = await Promise.all([
       manifest.forkRun ? fetch("/data/fork-run.json").then((r) => r.json()).catch(() => ({})) : {},
       manifest.gas ? fetch("/docs/gas.md").then((r) => r.text()).catch(() => "") : "",
+      manifest.mainnet ? fetch("/data/mainnet.json").then((r) => r.json()).catch(() => null) : null,
     ]);
+    FLAGS.mainnet = normaliseMainnet(mainnet);
     const data = normaliseRun(run), gas = parseGas(gasText);
     return {
       manifest,
       fixture: { forkRun: !data.txs.length, gas: !gas.rows.length },
       run: data,
+      mainnet: FLAGS.mainnet,
       gas,
       downloads: await loadDownloads(manifest),
     };
   })();
   return cache;
+}
+
+/** data/mainnet.json -> what the pages need, or null when it is missing or malformed. Addresses must look like addresses. */
+export function normaliseMainnet(raw) {
+  const addr = (a) => (/^0x[0-9a-fA-F]{40}$/.test(a || "") ? a : "");
+  if (!raw || !addr(raw.factory) || !addr(raw.implementation)) return null;
+  const explorer = /^https:[/][/][a-z0-9.-]+$/i.test(raw.explorer || "") ? raw.explorer : "https://robinhoodchain.blockscout.com";
+  return {
+    chainId: raw.chainId ?? 4663, factory: addr(raw.factory), implementation: addr(raw.implementation),
+    deployTx: /^0x[0-9a-fA-F]{64}$/.test(raw.deployTx || "") ? raw.deployTx : "", block: raw.block ?? null, gasUsed: raw.gasUsed ?? null,
+    deployedAt: raw.deployedAt || null, explorer, sourceVerified: raw.sourceVerified === true, compiler: raw.compiler || "", owner: raw.owner || "",
+  };
 }
 
 // where each refusal of data/fork-run.json belongs in the story, by the error the contract gave

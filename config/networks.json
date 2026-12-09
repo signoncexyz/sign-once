@@ -7,8 +7,8 @@
       "chainId": 4663,
       "test": false,
       "rpc": "https://rpc.mainnet.chain.robinhood.com",
-      "factory": "",
-      "implementation": ""
+      "factory": "0x5Af7a1510cFf3dd8683054F5049740D828A7f3A3",
+      "implementation": "0x16218a241951F12242f6Ad8D8b823CcdDd6Feb00"
     },
     {
       "id": "fork",

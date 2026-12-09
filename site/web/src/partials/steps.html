@@ -1,114 +1,111 @@
-<div class="opened" data-stepper>
-  <div class="op-head">
-    <h3 class="first-h" id="op-h">Open it the first time</h3>
-    <div class="op-tabs" role="tablist" aria-labelledby="op-h">
-      <button type="button" role="tab" id="op-t-win" aria-controls="op-win" aria-selected="true">Windows</button>
-      <button type="button" role="tab" id="op-t-verify" aria-controls="op-verify" aria-selected="false" tabindex="-1">Verify the file</button>
-      <button type="button" role="tab" id="op-t-linux" aria-controls="op-linux" aria-selected="false" tabindex="-1">Linux</button>
-      <button type="button" role="tab" id="op-t-mac" aria-controls="op-mac" aria-selected="false" tabindex="-1">macOS</button>
+<div class="gsteps" data-getit data-os="win">
+  <h3 class="first-h" id="gi-h">Open it the first time</h3>
+  <ol class="gi-steps" data-gi-steps aria-labelledby="gi-h">
+    <li>
+      <span class="gi-n" aria-hidden="true">1</span>
+      <h4>Open the file</h4>
+      <p data-only="win phone">Double-click the file you just downloaded. It is in your Downloads folder.</p>
+      <p data-only="linux">Find the file you just downloaded. It is in your Downloads folder.</p>
+      <div class="gp gp-open" role="img" aria-label="Illustration: the downloaded file in the Downloads folder, with a pointer about to double-click it.">
+        <p class="gp-bar"><i></i><i></i><i></i><span>Downloads</span></p>
+        <div class="gp-row"><span class="gp-file"></span><b data-only="win phone">{{WIN_SETUP_BARE}}</b><b data-only="linux">Sign-Once</b><em data-only="win phone">Application</em><em data-only="linux">Program</em></div>
+        <div class="gp-row dim"><span class="gp-file alt"></span><b>holiday-photo</b><em>Image</em></div>
+        <svg class="gp-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.600L15.500 19l-2.400 1-2.600-6.600L6.500 17z"/></svg>
+        <span class="gp-ping" aria-hidden="true"></span>
+      </div>
+    </li>
+    <li>
+      <span class="gi-n" aria-hidden="true">2</span>
+      <h4 data-only="win phone">If Windows warns you</h4>
+      <h4 data-only="linux">Allow it to run</h4>
+      <p data-only="win phone">Click <b>More info</b>, then <b>Run anyway</b>. It is normal for a new app that is not code-signed yet.</p>
+      <p data-only="linux">Right-click the file, open <b>Properties</b>, then <b>Permissions</b>, and tick <b>Allow running as a program</b>. Then double-click it.</p>
+      <div data-only="win phone">
+        <div class="pic-warn" role="img" aria-label="Illustration of the Windows warning: press More info, then Run anyway.">
+          <p class="w-t">Windows protected your PC</p>
+          <p class="w-s">Windows stopped an app it does not recognise.</p>
+          <p class="w-more">More info</p>
+          <dl><div><dt>App</dt><dd>{{WIN_SETUP_FILE}}</dd></div><div><dt>Publisher</dt><dd>Unknown publisher</dd></div></dl>
+          <p class="w-btns"><span class="w-run">Run anyway</span><span>Don't run</span></p>
+        </div>
+        <p class="pic-note">Illustration of the Windows dialog.</p>
+      </div>
+      <div data-only="linux">
+        <div class="gp gp-perm" role="img" aria-label="Illustration of the file properties: the box Allow running as a program is ticked.">
+          <p class="gp-bar"><i></i><i></i><i></i><span>Sign-Once Properties</span></p>
+          <p class="gp-tabs"><span>Basic</span><span class="on">Permissions</span><span>Open with</span></p>
+          <p class="gp-check"><span class="box"></span>Allow running as a program</p>
+        </div>
+        <p class="pic-note">Illustration of the file properties window.</p>
+      </div>
+    </li>
+    <li>
+      <span class="gi-n" aria-hidden="true">3</span>
+      <h4>Make your 24 words</h4>
+      <p>The app shows 24 words. Write them on paper. Then you can turn the Wi-Fi off.</p>
+      <figure class="swin gp-shot"><figcaption><span>Sign Once, first launch</span><span class="off">Wi-Fi off</span></figcaption><div class="shot"><img src="/img/app/w/create.webp" srcset="/img/app/w/create.webp 880w, /img/app/w/create@2x.webp 1760w" sizes="(max-width: 900px) 92vw, 400px" width="880" height="576" loading="lazy" decoding="async" alt="The create screen with 24 words and a warning never to type them anywhere else."></div></figure>
+    </li>
+  </ol>
+  <p class="gi-mac" data-only="mac"><b>The Mac version is coming.</b> Until then you can try the whole flow in your browser. It runs on a test chain with test money. <a class="textlink" href="/docs/guide#2-install">Build it from source</a> if you are comfortable with that.</p>
+
+  <details class="gi-more" data-more>
+    <summary><span>Other versions and file checks</span></summary>
+    <div class="gm-in">
+      <ul class="gm-files" data-gm-files></ul>
+      <p class="gm-line">Version <b data-gm-version>{{VERSION}}</b> · <a data-sums href="/docs#verify">SHA256SUMS</a> · <a class="textlink" data-guide href="/docs/guide">User guide</a></p>
+      <p class="gm-cli">Companion command line tool: <code>npx once-vault</code> <span data-npm>not on npm yet</span></p>
+
+      <div class="opened" data-stepper>
+        <div class="op-head">
+          <h4 class="op-h" id="op-h">Check that the file is the real one</h4>
+          <button type="button" class="op-pause textlink" data-op-pause aria-pressed="false">Pause steps</button>
+        </div>
+        <div class="op-body">
+          <div class="op-panel" id="op-verify">
+            <ol class="op-steps">
+              <li class="on">
+                <button type="button" class="op-t"><b>Copy the SHA256</b><span>Take it from the list above, or from SHA256SUMS. Better still, read it on a second device.</span><i></i></button>
+                <div class="op-pic">
+                  <div class="pic-hash">
+                    <p class="pic-bar" data-op-fname>{{WIN_SETUP_FILE}}</p>
+                    <code data-op-hash>{{WIN_SETUP_SHA}}</code>
+                    <button type="button" class="btn small cut" data-copy="{{WIN_SETUP_SHA}}" data-op-copy>Copy SHA256</button>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <button type="button" class="op-t"><b>Hash your download</b><span>Run one line in PowerShell, or in a Linux shell, in the folder where the file landed.</span><i></i></button>
+                <div class="op-pic">
+                  <div class="pic-term">
+                    <p class="pic-bar">PowerShell</p>
+                    <pre><span>PS&gt; <b class="type">Get-FileHash .\{{WIN_SETUP_FILE}}</b></span><span class="mute">Algorithm  Hash</span><span class="out">SHA256     <em data-op-hash-up>{{WIN_SETUP_SHA_UP}}</em></span></pre>
+                    <p class="pic-bar">Linux shell</p>
+                    <pre><span>$ <b class="type">sha256sum {{LINUX_FILE}}</b></span></pre>
+                  </div>
+                  <p class="pic-note">Illustration of the terminal. The hash is the real one from the manifest.</p>
+                </div>
+              </li>
+              <li>
+                <button type="button" class="op-t"><b>Compare</b><span>All 64 characters must match. If one differs, do not run the file.</span><i></i></button>
+                <div class="op-pic">
+                  <div class="pic-match">
+                    <label for="op-paste">Paste your result and the page compares it</label>
+                    <input id="op-paste" type="text" spellcheck="false" autocomplete="off" placeholder="64 characters from your terminal">
+                    <p class="m-row"><span>site</span><code data-op-hash>{{WIN_SETUP_SHA}}</code></p>
+                    <p class="m-out" data-op-match role="status">Nothing pasted yet. The comparison runs in this tab and nothing is sent.</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <button type="button" class="op-t"><b>Prove it's offline</b><span>In the app open Settings and run the check. Three connection attempts, all blocked.</span><i></i></button>
+                <div class="op-pic">
+                  <figure class="swin"><figcaption><span>Settings, Prove it's offline</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/prove.webp" srcset="/img/app/w/prove.webp 520w, /img/app/w/prove@2x.webp 1040w" sizes="(max-width: 900px) 92vw, 760px" width="520" height="272" loading="lazy" decoding="async" alt="Prove it's offline: fetch, WebSocket and beacon each blocked by the policy."></div></figure>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
     </div>
-    <button type="button" class="op-pause textlink" data-op-pause aria-pressed="false">Pause steps</button>
-  </div>
-
-  <div class="op-body" data-art-host>
-  <div class="art op-art" data-art="torii" data-focus="0.5 0.5" aria-hidden="true"></div>
-  <div class="op-panel" role="tabpanel" id="op-win" aria-labelledby="op-t-win">
-    <ol class="op-steps">
-      <li class="on">
-        <button type="button" class="op-t"><b>Download</b><span>Take the .msi to install, or the portable .exe to run without installing. The portable one needs WebView2, already on Windows 11.</span><i></i></button>
-        <div class="op-pic">
-          <div class="pic-files">
-            <p class="pic-bar">Pick one</p>
-            <a data-op-file="msi" href="#download" download><b data-op-name>.msi installer</b><span data-op-meta>loading</span></a>
-            <a data-op-file="portable" href="#download" download><b data-op-name>portable .exe</b><span data-op-meta>loading</span></a>
-          </div>
-        </div>
-      </li>
-      <li>
-        <button type="button" class="op-t"><b>Windows asks once</b><span>The installers are not code-signed yet. Verify the file, then press More info and Run anyway.</span><i></i></button>
-        <div class="op-pic">
-          <div class="pic-warn" role="img" aria-label="Illustration of the SmartScreen warning: press More info, then Run anyway.">
-            <p class="w-t">Windows protected your PC</p>
-            <p class="w-s">SmartScreen stopped an app it does not recognise.</p>
-            <p class="w-more">More info</p>
-            <dl><div><dt>App</dt><dd>Sign-Once_0.1.0_x64_en-US.msi</dd></div><div><dt>Publisher</dt><dd>Unknown publisher</dd></div></dl>
-            <p class="w-btns"><span class="w-run">Run anyway</span><span>Don't run</span></p>
-          </div>
-          <p class="pic-note">Illustration of the Windows dialog.</p>
-        </div>
-      </li>
-      <li>
-        <button type="button" class="op-t"><b>First launch</b><span>The app opens on the create screen. Unplug the computer, then write the 24 words on paper.</span><i></i></button>
-        <div class="op-pic">
-          <figure class="swin"><figcaption><span>Sign Once, first launch</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/create.webp" srcset="/img/app/w/create.webp 880w, /img/app/w/create@2x.webp 1760w" sizes="(max-width: 900px) 92vw, 760px" width="880" height="576" loading="lazy" decoding="async" alt="The create screen with 24 words and a warning never to type them anywhere else."></div></figure>
-        </div>
-      </li>
-    </ol>
-  </div>
-
-  <div class="op-panel" role="tabpanel" id="op-verify" aria-labelledby="op-t-verify" hidden>
-    <ol class="op-steps">
-      <li class="on">
-        <button type="button" class="op-t"><b>Copy the SHA256</b><span>Take it from the card above, or from SHA256SUMS. Better still, read it on a second device.</span><i></i></button>
-        <div class="op-pic">
-          <div class="pic-hash">
-            <p class="pic-bar">Sign-Once_0.1.0_x64_en-US.msi</p>
-            <code data-op-hash>loading</code>
-            <button type="button" class="btn small cut" data-copy="" data-op-copy>Copy SHA256</button>
-          </div>
-        </div>
-      </li>
-      <li>
-        <button type="button" class="op-t"><b>Hash your download</b><span>Run one line in PowerShell, or in a Linux shell, in the folder where the file landed.</span><i></i></button>
-        <div class="op-pic">
-          <div class="pic-term">
-            <p class="pic-bar">PowerShell</p>
-            <pre><span>PS&gt; <b class="type">Get-FileHash .\Sign-Once_0.1.0_x64_en-US.msi</b></span><span class="mute">Algorithm  Hash</span><span class="out">SHA256     <em data-op-hash-up>loading</em></span></pre>
-            <p class="pic-bar">Linux shell</p>
-            <pre><span>$ <b class="type">sha256sum Sign-Once_0.1.0_amd64.AppImage</b></span></pre>
-          </div>
-          <p class="pic-note">Illustration of the terminal. The hash is the real one from the manifest.</p>
-        </div>
-      </li>
-      <li>
-        <button type="button" class="op-t"><b>Compare</b><span>All 64 characters must match. If one differs, do not run the file.</span><i></i></button>
-        <div class="op-pic">
-          <div class="pic-match">
-            <label for="op-paste">Paste your result and the page compares it</label>
-            <input id="op-paste" type="text" spellcheck="false" autocomplete="off" placeholder="64 characters from your terminal">
-            <p class="m-row"><span>site</span><code data-op-hash>loading</code></p>
-            <p class="m-out" data-op-match role="status">Nothing pasted yet. The comparison runs in this tab and nothing is sent.</p>
-          </div>
-        </div>
-      </li>
-      <li>
-        <button type="button" class="op-t"><b>Prove it's offline</b><span>In the app open Settings and run the check. Three connection attempts, all blocked.</span><i></i></button>
-        <div class="op-pic">
-          <figure class="swin"><figcaption><span>Settings, Prove it's offline</span><span class="off">no network</span></figcaption><div class="shot"><img src="/img/app/w/prove.webp" srcset="/img/app/w/prove.webp 520w, /img/app/w/prove@2x.webp 1040w" sizes="(max-width: 900px) 92vw, 760px" width="520" height="272" loading="lazy" decoding="async" alt="Prove it's offline: fetch, WebSocket and beacon each blocked by the policy."></div></figure>
-        </div>
-      </li>
-    </ol>
-  </div>
-
-  <div class="op-panel op-wait" role="tabpanel" id="op-linux" aria-labelledby="op-t-linux" hidden>
-    <p class="op-big">AppImage or .deb, 64-bit.</p>
-    <pre class="cut"><code>sha256sum Sign-Once_0.1.0_amd64.AppImage
-chmod +x Sign-Once_0.1.0_amd64.AppImage
-./Sign-Once_0.1.0_amd64.AppImage
-# or
-sudo apt install ./Sign-Once_0.1.0_amd64.deb</code></pre>
-    <p class="dim">Needs WebKitGTK 4.1 (libwebkit2gtk-4.1-0). Compare the hash with the line in SHA256SUMS before you run it.</p>
-    <p><a class="textlink" href="/docs/guide#2-install">Linux notes in the guide</a></p>
-  </div>
-
-  <div class="op-panel op-wait" role="tabpanel" id="op-mac" aria-labelledby="op-t-mac" hidden>
-    <p class="op-big">No macOS download. Build it from source.</p>
-    <pre class="cut"><code>git clone https://github.com/signoncexyz/sign-once.git
-cd sign-once
-npm install
-cd app &amp;&amp; npx tauri build --target universal-apple-darwin</code></pre>
-    <p class="dim">Needs the Xcode command line tools and Rust. <span data-repo-note>Source: <a href="https://github.com/signoncexyz/sign-once">github.com/signoncexyz/sign-once</a>.</span></p>
-    <p><a class="textlink" href="/docs/guide#2-install">Build steps in the guide</a></p>
-  </div>
-  </div>
+  </details>
 </div>

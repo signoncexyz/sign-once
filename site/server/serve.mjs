@@ -4,6 +4,7 @@
 //   /data/*, /docs/*.md|txt, /sdk/dist/* files handed over by the product build (project root), when they exist
 //   /api/manifest                        which of those files exist (web/js/data.js reads it)
 //   /api/status                          health of the local fork, read through the same RPC the browser uses
+//   /api/mainnet-code                    eth_getCode of the two mainnet contracts on the public RPC (read-only, cached 60 s)
 //   /rpc                                 same-origin JSON-RPC to the local anvil fork (never to mainnet)
 //   /api/faucet, /api/relay              fork only: refused unless the node behind /rpc says it is anvil on 127.0.0.1
 import http from "node:http";
@@ -46,6 +47,7 @@ const list = (rel) => {
 function manifest() {
   return {
     forkRun: exists("data/fork-run.json"),
+    mainnet: exists("data/mainnet.json"),
     abi: exists("data/abi.json"),
     gas: exists("docs/gas.md"),
     testForge: exists("docs/test-output-forge.txt"),
@@ -74,6 +76,38 @@ async function status() {
   } catch (e) {
     out.fork = { up: false, error: "no local fork is answering" };
   }
+  return out;
+}
+
+// ---------------------------------------------------------------- mainnet, read-only
+// One fixed method (eth_getCode) on two addresses taken from data/mainnet.json. Nothing from the request reaches the RPC.
+const MAINNET_RPC = process.env.MAINNET_RPC || "https://rpc.mainnet.chain.robinhood.com";
+let codeCache = { at: 0, body: null };
+async function mainnetCode() {
+  if (codeCache.body && Date.now() - codeCache.at < 60_000) return codeCache.body;
+  let m;
+  try { m = JSON.parse(fs.readFileSync(path.join(ROOT, "data/mainnet.json"), "utf8")); } catch { return { ok: false, error: "data/mainnet.json is missing" }; }
+  const out = { ok: false, readAt: new Date().toISOString(), chainId: m.chainId, contracts: {} };
+  try {
+    const call = async (method, params) => {
+      const r = await fetch(MAINNET_RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(6000) });
+      const j = await r.json();
+      if (j.error) throw new Error(j.error.message);
+      return j.result;
+    };
+    const chain = Number(await call("eth_chainId", []));
+    out.chainId = chain;
+    for (const k of ["factory", "implementation"]) {
+      if (!isAddr(m[k])) continue;
+      const code = await call("eth_getCode", [m[k], "latest"]);
+      out.contracts[k] = { address: m[k], bytes: code === "0x" ? 0 : (code.length - 2) / 2 };
+    }
+    out.ok = chain === m.chainId && Object.keys(out.contracts).length === 2;
+    if (!out.ok) out.error = chain !== m.chainId ? `the RPC answered chain ${chain}, not ${m.chainId}` : "an address is missing";
+  } catch (e) {
+    out.error = "the public mainnet RPC did not answer";
+  }
+  if (out.ok) codeCache = { at: Date.now(), body: out };
   return out;
 }
 
@@ -194,6 +228,7 @@ http.createServer(async (req, res) => {
     if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "method not allowed");
     if (pathname === "/api/manifest") return json(res, 200, manifest());
     if (pathname === "/api/status") return json(res, 200, await status());
+    if (pathname === "/api/mainnet-code") return json(res, 200, await mainnetCode());
     return serveStatic(req, res, pathname);
   } catch (e) {
     console.error(new Date().toISOString(), e.message);

@@ -13,6 +13,7 @@
     <section id="audit">
       <h2>Audit status</h2>
       <p class="big-line">There has been <strong>no external security audit</strong>. Do not treat tests as one.</p>
+      <p>The contracts are <a href="/status#mainnet">live on Robinhood Chain mainnet</a> since {{MN_DATE}}: the <a href="{{MN_EXPLORER}}/address/{{MN_FACTORY}}" rel="noopener" target="_blank">factory</a> and the <a href="{{MN_EXPLORER}}/address/{{MN_IMPL}}" rel="noopener" target="_blank">account implementation</a>. Nobody owns them, so nobody can pause or upgrade them, and a bug found later stays in the deployed code. Keep to amounts you can afford to lose.</p>
     </section>
 
     <section id="tests">
@@ -58,9 +59,10 @@
         <li><strong>Never sign two different actions with the same key number.</strong> That weakens that key even if only one is sent. The app records what it signed and refuses lower numbers; two signers sharing the same words can still collide.</li>
         <li><strong>Guardians use ordinary keys.</strong> Someone who can break two of them can start a recovery. You then have seven days to cancel, so run the watcher.</li>
         <li><strong>The chain itself is not post-quantum.</strong> Its sequencer and the tokens' own contracts and admins are outside this design.</li>
-        <li><strong>The browser signer is a demo.</strong> It runs on a connected computer and is for the local fork only.</li>
+        <li><strong>The browser signer is a demo.</strong> It runs on a connected computer and talks to a test chain, never to mainnet. For real funds use the desktop app on an offline computer.</li>
         <li><strong>The app is not code-signed yet.</strong> Verify the checksum before running it.</li>
-        <li><strong>Everything shown as a run was run on a local fork,</strong> not on mainnet.</li>
+        <li><strong>The runs shown on this site were made on a local fork,</strong> not on mainnet.</li>
+        <li><strong>The mainnet source is not verified on the explorer yet.</strong> Until it is, you cannot compare the deployed bytecode with the repository from the explorer page.</li>
       </ul>
     </section>
   </article>

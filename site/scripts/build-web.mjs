@@ -21,6 +21,33 @@ const vars = {
   CA_LABEL: brand.ca_label, X: `https://x.com/${brand.x_handle}`, GITHUB: brand.github_url || `https://github.com/${brand.github_org}`,
   EXPLORER: brand.chain.explorer, DOMAIN: brand.domain,
 };
+// the download button and the check-it steps are baked from web/dl/manifest.json, so they are right even before any script runs
+try {
+  const dl = JSON.parse(fs.readFileSync(path.join(WEB, "dl/manifest.json"), "utf8"));
+  const list = Array.isArray(dl) ? dl : dl.files || [];
+  const mb = (b) => (b / 1048576).toFixed(1) + " MB";
+  const setup = list.find((f) => /setup\.exe$/i.test(f.file)) || list.find((f) => /\.msi$/i.test(f.file));
+  const appimage = list.find((f) => /\.AppImage$/i.test(f.file));
+  Object.assign(vars, {
+    WIN_SETUP_FILE: setup?.file || "", WIN_SETUP_SIZE: setup ? mb(setup.bytes) : "", WIN_SETUP_SHA: setup?.sha256 || "", WIN_SETUP_SHA_UP: (setup?.sha256 || "").toUpperCase(),
+    WIN_SETUP_BARE: (setup?.file || "").replace(/\.[a-z]+$/i, ""),
+    LINUX_FILE: appimage?.file || "", LINUX_SIZE: appimage ? mb(appimage.bytes) : "", VERSION: setup?.version || "",
+  });
+} catch (e) { console.warn("no web/dl/manifest.json:", e.message); }
+// the contracts on mainnet: baked from data/mainnet.json so the addresses are right before any script runs
+try {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, "data/mainnet.json"), "utf8"));
+  const ok = (a) => /^0x[0-9a-fA-F]{40}$/.test(a || "");
+  if (!ok(m.factory) || !ok(m.implementation)) throw new Error("data/mainnet.json has no valid addresses");
+  const ex = /^https:[/][/][a-z0-9.-]+$/i.test(m.explorer || "") ? m.explorer : "https://robinhoodchain.blockscout.com";
+  const d = m.deployedAt ? new Date(m.deployedAt).toISOString().slice(0, 10) : "";
+  Object.assign(vars, {
+    MN_FACTORY: m.factory, MN_IMPL: m.implementation, MN_TX: m.deployTx, MN_TX_SHORT: m.deployTx.slice(0, 10) + "…" + m.deployTx.slice(-6),
+    MN_BLOCK: Number(m.block).toLocaleString("en-US"), MN_GAS: Number(m.gasUsed).toLocaleString("en-US"), MN_DATE: d, MN_EXPLORER: ex,
+    MN_COMPILER: m.compiler || "", MN_OWNER: m.owner || "",
+    MN_VERIFY: m.sourceVerified === true ? "Source verified on Blockscout" : "Source verification pending",
+  });
+} catch (e) { console.warn("no data/mainnet.json:", e.message); }
 const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? m);
 
 const pages = fs.readdirSync(path.join(WEB, "src/pages")).filter((f) => f.endsWith(".html")).map((f) => [f, read("src/pages/" + f)]);

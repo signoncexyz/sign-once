@@ -1,3 +1,20 @@
+<!-- Live on Robinhood Chain: values baked from data/mainnet.json by build-web -->
+<section class="mn-strip" id="live" aria-labelledby="mn-h">
+  <div class="wrap">
+    <div>
+      <span class="mn-pill"><i aria-hidden="true"></i>Live on Robinhood Chain</span>
+      <h2 id="mn-h">The contracts are on <em>mainnet</em>.</h2>
+      <p class="mn-lede">Deployed {{MN_DATE}}, block {{MN_BLOCK}}. Nobody owns them and nobody can upgrade them. <strong>There has been no external audit yet,</strong> so keep to amounts you can afford to lose.</p>
+      <p class="mn-verify" data-mn-verify>{{MN_VERIFY}}</p>
+    </div>
+    <dl class="mn-rows">
+      <div><dt>Factory</dt><dd><code>{{MN_FACTORY}}</code><button class="copy" type="button" data-copy="{{MN_FACTORY}}">Copy</button><a href="{{MN_EXPLORER}}/address/{{MN_FACTORY}}" rel="noopener" target="_blank">Explorer</a></dd></div>
+      <div><dt>Account implementation</dt><dd><code>{{MN_IMPL}}</code><button class="copy" type="button" data-copy="{{MN_IMPL}}">Copy</button><a href="{{MN_EXPLORER}}/address/{{MN_IMPL}}" rel="noopener" target="_blank">Explorer</a></dd></div>
+      <div><dt>Deploy transaction</dt><dd><code>{{MN_TX_SHORT}}</code><button class="copy" type="button" data-copy="{{MN_TX}}">Copy</button><a href="{{MN_EXPLORER}}/tx/{{MN_TX}}" rel="noopener" target="_blank">Explorer</a></dd></div>
+    </dl>
+  </div>
+</section>
+
 <!--how-->
 
 <!-- 4. FACT: the app decodes before it signs, agents are capped, recovery is slow on purpose.
@@ -12,7 +29,6 @@
     <div class="trio">
       <article class="tile" data-art-host>
         <div class="art" data-art="tile-signer" data-focus="0.5 0"><img src="/img/art/card-signer.webp" srcset="/img/art/card-signer.webp 1x, /img/art/card-signer@2x.webp 2x" width="424" height="740" loading="lazy" decoding="async" alt="A seal stamp lifted from washi paper. Its print is the octagon ring with one key lit."></div>
-        <p class="vja" lang="ja" title="kagi: key">鍵</p>
         <div class="float win cut">
           <div class="win-bar"><span>Sign</span><span class="off">no network</span></div>
           <div class="decoded">
@@ -107,7 +123,6 @@
     </div>
 
     <div class="deep-art">
-      <p class="vja" lang="ja" title="toro: lantern">灯籠</p>
       <div class="art" data-art="deep" data-focus="0.5 0.5"><img src="/img/art/deep.webp" srcset="/img/art/deep.webp 1x, /img/art/deep@2x.webp 2x" width="600" height="720" loading="lazy" decoding="async" alt="A field of stone lanterns under a pale moon. One lantern is lit."></div>
     </div>
 
@@ -226,17 +241,16 @@
 
   <div class="wrap">
     <div class="gate" data-art-host>
-      <p class="vja" lang="ja" title="torii: shrine gate">鳥居</p>
       <div class="art" data-art="torii-wide" data-focus="0 0.5"><picture><source media="(max-width: 1000px)" srcset="/img/art/gate-tall.webp 1x, /img/art/gate-tall@2x.webp 2x" width="420" height="480"><img src="/img/art/gate.webp" srcset="/img/art/gate.webp 1x, /img/art/gate@2x.webp 2x" width="1312" height="784" loading="lazy" decoding="async" alt="A torii gate leading into warm light between cedars. One segment of the ring floats inside it."></picture></div>
       <div class="gate-ui">
+        <div class="dl-right">
+          <!--downloads-->
+          <p class="guide"><a class="textlink" href="/download">Everything on the download page</a></p>
+        </div>
         <figure class="qr">
           <canvas width="296" height="296" data-qr aria-label="Animated QR frames carrying a demo payload the size of one signature"></canvas>
           <figcaption><span class="mono" data-qr-frame>frame 1</span><span>Demo payload the size of one signature: 2,144 B of WOTS+ chains and a 320 B Merkle path.</span></figcaption>
         </figure>
-        <div class="dl-right">
-          <!--downloads-->
-          <p class="guide"><a class="textlink" href="/download">All downloads on one page</a></p>
-        </div>
       </div>
     </div>
   </div>
@@ -254,7 +268,6 @@
       <h2 id="check-h">Don't trust the label. <em>Check</em> it.</h2>
       <p class="dim">"Offline" is a word anyone can print. Four ways to find out, none of which needs our say-so.</p>
       <div class="sealbox" data-art-host>
-        <p class="vja" lang="ja" title="in: seal">印</p>
         <div class="art" data-art="seal" data-focus="0.5 0"><img src="/img/art/seal.webp" srcset="/img/art/seal.webp 1x, /img/art/seal@2x.webp 2x" width="520" height="600" loading="lazy" decoding="async" alt="A seal pressed once on washi paper. The print is the octagon ring."></div>
         <figure class="prove swin">
           <figcaption><span>Prove it's offline</span><span class="off">no network</span></figcaption>
@@ -270,7 +283,7 @@
         <li><h3>Read the source</h3><p>Contracts, SDK, CLI and app are MIT. <span data-repo>Read them at <a href="https://github.com/signoncexyz/sign-once">github.com/signoncexyz/sign-once</a>.</span></p></li>
       </ol>
       <div class="prose">
-        <p>The end-to-end run uses a local anvil fork of Robinhood Chain, not mainnet. It created an account, sent, batched and moved a stock token, let an agent pay twice and saw the contract <a data-ev="run" href="/status">refuse the third payment</a>.</p>
+        <p>The contracts are <a href="#live">live on mainnet</a>. The recorded end-to-end run below used a local anvil fork of Robinhood Chain instead, so no real funds were involved. It created an account, sent, batched and moved a stock token, let an agent pay twice and saw the contract <a data-ev="run" href="/status">refuse the third payment</a>.</p>
         <p><a data-ev="forge" href="/status">Contract tests</a> and <a data-ev="npm" href="/status">SDK and CLI tests</a> are published as plain text files.<span data-ev-state hidden> Files not on this server yet are listed on the status page.</span> <a data-ev="gas" href="/status">Gas per action</a> comes from the same tests. There has been no external security audit yet; <a href="/security">the limits are listed here</a>.</p>
       </div>
     </div>
@@ -306,7 +319,6 @@
     </div>
     </div>
     <figure class="kin" data-art-host>
-      <p class="vja" lang="ja" title="kintsugi: mending with gold">金継ぎ</p>
       <div class="art" data-art="kintsugi" data-focus="0.5 0.5"><img src="/img/art/kintsugi.webp" srcset="/img/art/kintsugi.webp 1x, /img/art/kintsugi@2x.webp 2x" width="640" height="620" loading="lazy" decoding="async" alt="A retired ring segment on a stone slab, its crack sealed with gold."></div>
       <figcaption>Retired, not erased: the contract keeps a mark for every spent key.</figcaption>
     </figure>
@@ -357,7 +369,7 @@
   <div class="art" data-art="horizon" data-focus="0.62 0.6"><picture><source media="(max-width: 720px)" srcset="/img/art/horizon-tall.webp 1x, /img/art/horizon-tall@2x.webp 2x" width="420" height="640"><img src="/img/art/horizon.webp" srcset="/img/art/horizon.webp 1x, /img/art/horizon@2x.webp 2x" width="1440" height="640" loading="lazy" decoding="async" alt="Ink-wash mountains with the crystal ring rising behind them like a sun."></picture></div>
   <div class="wrap hz-in">
     <div class="hz-top">
-      <p class="ichigo"><b lang="ja">一期一会</b> ichigo ichie, one time, one meeting</p>
+      <p class="ichigo">Ichigo ichie: one time, one meeting.</p>
       <h2 id="hz-h">One key, one <em>meeting</em>.</h2>
     </div>
     <p class="hz-line">Each key meets your account once. It signs, the contract retires it, and the address stays.</p>

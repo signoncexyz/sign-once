@@ -1,108 +1,182 @@
-<!--page {"title":"Sign Once in the browser: fork demo","desc":"The Sign Once signer as a web page, against a local fork of Robinhood Chain. For trying the flow, never for real funds.","css":["app"],"js":["signer"],"current":"/app","body":"apppage"} -->
-<div class="demo-bar">
-  <div class="wrap">
-    <p><strong>Browser demo, local fork only.</strong> This page is on a connected computer, so never type real recovery words here. The desktop app is the offline signer.</p>
-    <ul class="states" aria-live="polite">
-      <li data-st-sdk>SDK: checking</li>
-      <li data-st-fork>Fork: checking</li>
-    </ul>
+<!--page {"title":"Sign Once in the browser: test-chain demo","desc":"Try the Sign Once signer as a web page against a test chain: make 24 words, sign one action, relay it. For trying the flow, never for real funds.","css":["app"],"js":["signer"],"current":"/app","body":"apppage"} -->
+<section class="ahero">
+  <div class="wrap ahero-in">
+    <div class="ah-copy">
+      <p class="ah-kick mono">Browser demo</p>
+      <h1>Try the <em>signer</em>.</h1>
+      <p class="ah-lead">Make 24 words, sign one action, send it. About two minutes, nothing to install.</p>
+      <ul class="chips" aria-live="polite">
+        <li class="chip" data-st-sdk>SDK checking</li>
+        <li class="chip" data-st-fork>Test chain checking</li>
+      </ul>
+    </div>
+    <div class="ah-ring" data-ring aria-hidden="true"></div>
   </div>
-</div>
+</section>
 
-<div class="wrap shell">
-  <ol class="rail" aria-label="Steps">
-    <li data-rail="seed" class="on"><b>Words</b><span>make or restore</span></li>
-    <li data-rail="account"><b>Account</b><span>address and keys</span></li>
-    <li data-rail="action"><b>Action</b><span>what to sign</span></li>
-    <li data-rail="sign"><b>Sign</b><span>read it, then sign</span></li>
-    <li data-rail="relay"><b>Relay</b><span>send to the fork</span></li>
-  </ol>
+<div class="wrap app-main">
+  <div class="notice glass">
+    <p class="n-line"><span class="n-dot" aria-hidden="true"></span>Demo on a test chain. Nothing here has value.</p>
+    <p class="n-live">The real contracts are <a href="{{MN_EXPLORER}}/address/{{MN_FACTORY}}" rel="noopener" target="_blank">live on mainnet</a>. Use the desktop app for real funds.</p>
+    <details class="n-why">
+      <summary>Why?</summary>
+      <p><strong>Browser demo, local fork only.</strong> This page is on a connected computer, so never type real recovery words here. The desktop app is the offline signer. <a href="/docs/features">See the same steps on its real screens</a>.</p>
+    </details>
+  </div>
 
-  <div class="desk">
-    <h1>Try the <em>signer</em>.</h1>
-    <p class="dim">The desktop app does the same steps offline. <a href="/docs/features">See them on its real screens</a>.</p>
+  <div class="missing glass" data-missing>
+    <p><strong data-missing-title>Checking for the signing library.</strong> <span data-missing-text>Nothing can be created or signed until sdk/dist/once-sdk.js has loaded.</span></p>
+  </div>
 
-    <div class="missing cut" data-missing>
-      <p><strong data-missing-title>Checking for the signing library.</strong> <span data-missing-text>Nothing can be created or signed until sdk/dist/once-sdk.js has loaded.</span></p>
+  <div class="device" data-device>
+    <div class="dv-bar" aria-hidden="true">
+      <span class="dv-dots"><i></i><i></i><i></i></span>
+      <span class="dv-title"><img src="/img/mark.svg" alt="" width="16" height="16">Sign Once</span>
+      <span class="dv-badge mono">test chain</span>
+    </div>
+    <div class="dv-shimmer" aria-hidden="true"></div>
+
+    <ol class="prog" aria-label="Steps">
+      <li data-rail="seed" class="on"><button type="button" data-rail-go="seed" aria-current="step"><i class="dot"></i><b>Words</b></button></li>
+      <li data-rail="account"><button type="button" data-rail-go="account" disabled><i class="dot"></i><b>Account</b></button></li>
+      <li data-rail="action"><button type="button" data-rail-go="action" disabled><i class="dot"></i><b>Action</b></button></li>
+      <li data-rail="sign"><button type="button" data-rail-go="sign" disabled><i class="dot"></i><b>Sign</b></button></li>
+      <li data-rail="relay"><button type="button" data-rail-go="relay" disabled><i class="dot"></i><b>Relay</b></button></li>
+    </ol>
+
+    <div class="dv-stage" data-stage>
+      <!-- 1 WORDS -->
+      <section class="step on" data-step="seed" aria-labelledby="s1">
+        <header class="st-head"><h2 id="s1">Your 24 words</h2><p class="dim">Held in this page's memory only. Nothing is stored and nothing is sent.</p></header>
+        <div class="seg2" role="group" aria-label="Make or restore">
+          <button class="pick on" type="button" data-new><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span><span><b>Make new words</b><small>Fresh 24 words for this demo</small></span></button>
+          <button class="pick" type="button" data-restore-toggle aria-expanded="false"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg></span><span><b>Restore from words</b><small>Type or paste your own 24</small></span></button>
+        </div>
+
+        <div class="wtools" data-wtools hidden>
+          <button class="tbtn" type="button" data-toggle-words aria-pressed="false">Hide words</button>
+          <button class="tbtn" type="button" data-copy-words>Copy</button>
+        </div>
+        <ol class="words-out" data-words aria-label="Recovery words" hidden>
+          <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        </ol>
+
+        <div class="restore" data-restore hidden>
+          <ol class="words-in" data-words-in aria-label="Type your 24 words"></ol>
+          <label for="restore">Or paste all 24 words at once</label>
+          <textarea id="restore" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="word1 word2 word3 ..."></textarea>
+          <div class="row"><button class="btn small cut primary" type="button" data-restore-go>Rebuild the tree</button><span class="count mono" data-restore-count>0 of 24</span></div>
+        </div>
+
+        <form class="check3" data-check hidden>
+          <p><b>One quick check.</b> Type these three words back to continue.</p>
+          <div class="row" data-check-fields></div>
+          <button class="btn small cut primary" type="submit">Check</button>
+        </form>
+        <div class="note" data-note="seed"><p class="msg" data-msg="seed" role="status"></p><button class="retry" type="button" hidden>Try again</button></div>
+      </section>
+
+      <!-- 2 ACCOUNT -->
+      <section class="step" data-step="account" aria-labelledby="s2" hidden>
+        <header class="st-head"><h2 id="s2">Your account</h2><p class="dim">One address, 1,024 one-time keys behind it.</p></header>
+        <div class="acct">
+          <div class="addr-card">
+            <div class="addr-in">
+              <span class="ident" data-ident aria-hidden="true"></span>
+              <div class="addr-t">
+                <span class="lbl">Address</span>
+                <code class="mono" data-address>not known yet</code>
+                <span class="chain mono" data-deployed>not checked</span>
+              </div>
+              <button class="tbtn" type="button" data-copy-addr>Copy</button>
+            </div>
+          </div>
+          <div class="meter" aria-label="Keys">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <polygon class="m-bg" points="38,6 82,6 114,38 114,82 82,114 38,114 6,82 6,38" pathLength="1024" />
+              <polygon class="m-used" data-meter points="38,6 82,6 114,38 114,82 82,114 38,114 6,82 6,38" pathLength="1024" />
+            </svg>
+            <p class="m-t"><b data-keyno>Key 1</b><span>of 1,024</span></p>
+          </div>
+        </div>
+        <dl class="kv small">
+          <div><dt>Keys left</dt><dd data-keys>1,024 per tree</dd></div>
+          <div><dt>Merkle root</dt><dd class="mono" data-root>not built yet</dd></div>
+        </dl>
+        <div class="row">
+          <button class="btn cut primary" type="button" data-create disabled>Create it on the test chain</button>
+          <button class="btn cut" type="button" data-fund disabled>Add 1 test ETH</button>
+        </div>
+        <div class="note" data-note="account"><p class="msg" data-msg="account" role="status"></p><button class="retry" type="button" hidden>Try again</button></div>
+      </section>
+
+      <!-- 3 ACTION -->
+      <section class="step" data-step="action" aria-labelledby="s3" hidden>
+        <header class="st-head"><h2 id="s3">What do you want to sign?</h2><p class="dim">Pick an action. You read it in plain words before anything is signed.</p></header>
+        <div class="choices" role="radiogroup" aria-label="Action">
+          <button class="choice on" type="button" role="radio" aria-checked="true"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M12 21l-5-5M12 21l5-5" transform="rotate(45 12 12)"/></svg></span><b>Send ETH</b><small>Test ETH to any address</small></button>
+          <button class="choice off" type="button" role="radio" aria-checked="false" aria-disabled="true" tabindex="-1"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 11h6"/></svg></span><b>Move stock token</b><small>In the desktop app</small></button>
+          <button class="choice off" type="button" role="radio" aria-checked="false" aria-disabled="true" tabindex="-1"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></span><b>Batch</b><small>In the desktop app</small></button>
+          <button class="choice off" type="button" role="radio" aria-checked="false" aria-disabled="true" tabindex="-1"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><b>Agent allowance</b><small>In the desktop app</small></button>
+        </div>
+        <form data-action class="aform">
+          <div class="f"><label for="to">Send test ETH to</label>
+          <input id="to" autocomplete="off" spellcheck="false" value="0x000000000000000000000000000000000000dEaD"></div>
+          <div class="f amt"><label for="amount">Amount in ETH</label>
+          <input id="amount" inputmode="decimal" autocomplete="off" value="0.01"></div>
+          <button class="btn cut primary" type="submit" data-review disabled>Review it</button>
+        </form>
+        <div class="note" data-note="action"><p class="msg" data-msg="action" role="status"></p><button class="retry" type="button" hidden>Try again</button></div>
+      </section>
+
+      <!-- 4 SIGN -->
+      <section class="step" data-step="sign" aria-labelledby="s4" hidden>
+        <header class="st-head"><h2 id="s4">Read it, then sign</h2><p class="dim">This is exactly what the key will approve.</p></header>
+        <div class="receipt" data-receipt>
+          <p class="r-top mono"><span>Request</span><span data-r-state>not signed</span></p>
+          <p class="big" data-d-title>Nothing to sign yet</p>
+          <dl class="kv" data-d-lines></dl>
+          <p class="warnline" data-d-warn hidden></p>
+        </div>
+        <div class="keystrip" data-keystrip aria-hidden="true"></div>
+        <div class="row"><button class="btn cut primary big" type="button" data-sign disabled>Sign once</button></div>
+        <div class="out" data-out hidden>
+          <canvas width="296" height="296" data-frames aria-label="Signature as animated QR frames"></canvas>
+          <div>
+            <p class="mono" data-frame-label></p>
+            <p class="dim">In the desktop setup, the online computer scans these frames.</p>
+            <button class="btn small cut" type="button" data-save>Save signed.json</button>
+          </div>
+        </div>
+        <div class="note" data-note="sign"><p class="msg" data-msg="sign" role="status"></p><button class="retry" type="button" hidden>Try again</button></div>
+      </section>
+
+      <!-- 5 RELAY -->
+      <section class="step" data-step="relay" aria-labelledby="s5" hidden>
+        <header class="st-head"><h2 id="s5">Send it to the test chain</h2><p class="dim">Anyone can relay a signed action. Here the local test node pays the gas.</p></header>
+        <ol class="tl" data-timeline>
+          <li data-tl="sent"><i></i><b>Sent</b><span data-tl-sent>waiting</span></li>
+          <li data-tl="in"><i></i><b>Included</b><span data-tl-in>waiting</span></li>
+          <li data-tl="ret"><i></i><b>Key retired</b><span data-tl-ret>waiting</span></li>
+        </ol>
+        <dl class="kv small tx" data-tx hidden>
+          <div><dt>Transaction</dt><dd class="mono" data-tx-hash></dd></div>
+          <div><dt>Gas used</dt><dd data-tx-gas></dd></div>
+          <div><dt>Block</dt><dd data-tx-block></dd></div>
+        </dl>
+        <div class="row">
+          <button class="btn cut primary" type="button" data-relay disabled>Relay on the test chain</button>
+          <button class="btn cut" type="button" data-replay disabled>Send the same signature again</button>
+        </div>
+        <div class="note" data-note="relay"><p class="msg" data-msg="relay" role="status"></p><button class="retry" type="button" hidden>Try again</button></div>
+        <canvas class="confetti" data-confetti aria-hidden="true"></canvas>
+      </section>
     </div>
 
-    <section class="step" data-step="seed" aria-labelledby="s1">
-      <h2 id="s1">Make 24 words, or restore</h2>
-      <p class="dim">The words are held in this page's memory only. Nothing is stored and nothing is sent.</p>
-      <div class="row">
-        <button class="btn cut primary" type="button" data-new>Make new words</button>
-        <button class="btn cut" type="button" data-restore-toggle aria-expanded="false">Restore from words</button>
-      </div>
-      <div data-restore hidden>
-        <label for="restore">Your 24 words, separated by spaces</label>
-        <textarea id="restore" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-        <button class="btn small cut" type="button" data-restore-go>Rebuild the tree</button>
-      </div>
-      <ol class="words-out" data-words aria-label="Recovery words">
-        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-      </ol>
-      <form class="check3" data-check hidden>
-        <p>Type these three back to continue.</p>
-        <div class="row" data-check-fields></div>
-        <button class="btn small cut" type="submit">Check</button>
-      </form>
-      <p class="msg" data-msg="seed" role="status"></p>
-    </section>
-
-    <section class="step" data-step="account" aria-labelledby="s2">
-      <h2 id="s2">Your account</h2>
-      <dl class="kv">
-        <div><dt>Merkle root</dt><dd class="mono" data-root>not built yet</dd></div>
-        <div><dt>Address</dt><dd class="mono" data-address>not known yet</dd></div>
-        <div><dt>On the fork</dt><dd data-deployed>not checked</dd></div>
-        <div><dt>Keys left</dt><dd data-keys>1,024 per tree</dd></div>
-      </dl>
-      <div class="row">
-        <button class="btn cut" type="button" data-create disabled>Create it on the fork</button>
-        <button class="btn cut" type="button" data-fund disabled>Add 1 fork ETH</button>
-      </div>
-      <p class="msg" data-msg="account" role="status"></p>
-    </section>
-
-    <section class="step" data-step="action" aria-labelledby="s3">
-      <h2 id="s3">An action to sign</h2>
-      <form data-action>
-        <label for="to">Send fork ETH to</label>
-        <input id="to" autocomplete="off" spellcheck="false" value="0x000000000000000000000000000000000000dEaD">
-        <label for="amount">Amount in ETH</label>
-        <input id="amount" inputmode="decimal" autocomplete="off" value="0.01">
-        <button class="btn cut" type="submit" data-review disabled>Review it</button>
-      </form>
-      <p class="msg" data-msg="action" role="status"></p>
-    </section>
-
-    <section class="step" data-step="sign" aria-labelledby="s4">
-      <h2 id="s4">Read it, then sign</h2>
-      <div class="decoded cut">
-        <p class="big" data-d-title>Nothing to sign yet</p>
-        <dl class="kv" data-d-lines></dl>
-        <p class="warnline" data-d-warn hidden></p>
-      </div>
-      <div class="row"><button class="btn cut primary" type="button" data-sign disabled>Sign with the next key</button></div>
-      <div class="out" data-out hidden>
-        <canvas width="296" height="296" data-frames aria-label="Signature as animated QR frames"></canvas>
-        <div>
-          <p class="mono" data-frame-label></p>
-          <p class="dim">In the desktop setup, the online computer scans these frames.</p>
-          <button class="btn small cut" type="button" data-save>Save signed.json</button>
-        </div>
-      </div>
-      <p class="msg" data-msg="sign" role="status"></p>
-    </section>
-
-    <section class="step" data-step="relay" aria-labelledby="s5">
-      <h2 id="s5">Send it to the fork</h2>
-      <p class="dim">Anyone can relay a signed action. Here the local test node pays the gas.</p>
-      <div class="row">
-        <button class="btn cut" type="button" data-relay disabled>Relay on the fork</button>
-        <button class="btn cut" type="button" data-replay disabled>Send the same signature again</button>
-      </div>
-      <p class="msg" data-msg="relay" role="status"></p>
-    </section>
+    <div class="dv-foot">
+      <button class="btn small cut" type="button" data-back disabled>Back</button>
+      <span class="dv-count mono" data-count>Step 1 of 5</span>
+      <button class="btn small cut primary" type="button" data-next disabled>Continue</button>
+    </div>
   </div>
 </div>

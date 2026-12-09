@@ -1,7 +1,6 @@
 // "Open it the first time": tabs per system, steps that advance on their own while on screen, pausable, clickable.
 // Phones and reduced motion keep the plain list with every picture in place. Hashes and names come from data.js.
-import { loadData, size, FLAGS } from "../data.js";
-import { visitorOs } from "./downloads.js";
+import { loadData } from "../data.js";
 
 const STEP_MS = 5200;
 
@@ -76,38 +75,32 @@ export function bindStepper(root) {
   wide.addEventListener("change", run);
   calm.addEventListener("change", run);
   run();
-  const os = visitorOs();
-  if (os === "mac" || os === "linux") select($(`#op-t-${os}`));
-  else show(0);
+  show(0);
   fill($, $$);
 }
 
 async function fill($, $$) {
   const d = await loadData();
   const win = d.downloads.files.filter((f) => f.os === "win");
-  const msi = win.find((f) => f.kind === "msi"), portable = win.find((f) => /portable/i.test(f.file));
-  for (const [key, f] of [["msi", msi], ["portable", portable]]) {
-    const a = $(`[data-op-file="${key}"]`);
-    if (!f) { a.remove(); continue; }
-    a.href = "/dl/" + encodeURIComponent(f.file);
-    a.querySelector("[data-op-name]").textContent = f.file;
-    a.querySelector("[data-op-meta]").textContent = `${size(f.bytes)}, version ${f.version}`;
-  }
-  if (FLAGS.repoPublic) $("[data-repo-note]").textContent = "";
-
+  const main = win.find((f) => f.kind === "exe" && !/portable/i.test(f.file)) || win.find((f) => f.kind === "msi") || win[0];
+  const linux = d.downloads.files.find((f) => f.os === "linux" && f.kind === "appimage");
   const out = $("[data-op-match]"), input = $("#op-paste"), copy = $("[data-op-copy]");
-  if (!msi?.sha256) {
+  if (!main?.sha256) {
     for (const e of $$("[data-op-hash], [data-op-hash-up]")) e.textContent = "not published yet";
     copy.hidden = true; input.disabled = true;
     return;
   }
-  for (const e of $$("[data-op-hash]")) e.textContent = msi.sha256;
-  for (const e of $$("[data-op-hash-up]")) e.textContent = msi.sha256.toUpperCase();
-  copy.dataset.copy = msi.sha256;
+  for (const e of $$("[data-op-fname]")) e.textContent = main.file;
+  const typed = $$(".pic-term .type");
+  if (typed[0]) typed[0].textContent = "Get-FileHash .\\" + main.file;
+  if (typed[1] && linux) typed[1].textContent = "sha256sum " + linux.file;
+  for (const e of $$("[data-op-hash]")) e.textContent = main.sha256;
+  for (const e of $$("[data-op-hash-up]")) e.textContent = main.sha256.toUpperCase();
+  copy.dataset.copy = main.sha256;
   const idle = out.textContent;
   input.addEventListener("input", () => {
     const hex = input.value.toLowerCase().match(/[0-9a-f]{64}/)?.[0];
-    const hit = hex && win.find((f) => f.sha256 === hex);
+    const hit = hex && d.downloads.files.find((f) => f.sha256 === hex);
     out.className = "m-out" + (hit ? " yes" : hex ? " no" : "");
     out.textContent = hit ? `Match: all 64 characters equal the hash of ${hit.file}.`
       : hex ? "No match. Do not run that file."

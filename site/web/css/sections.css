@@ -341,3 +341,25 @@ input[type="range"]:disabled { cursor: default; opacity: .55; }
 .demo-film { margin: 0; }
 .demo-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(255, 255, 255, 0.12); }
 .demo-film figcaption { margin-top: 12px; font-size: 13px; color: var(--ink2); }
+
+/* the contracts on mainnet (home strip, status, docs) */
+.mn-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border: 1px solid var(--line2); border-radius: 99px; font: 500 13px/1 var(--ui); color: var(--ink); background: rgba(255, 90, 31, .08); }
+.mn-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 4px rgba(255, 90, 31, .18), 0 0 14px var(--ember); }
+.mn-rows { display: grid; gap: 0; margin: 0; }
+.mn-rows > div { display: grid; grid-template-columns: 190px 1fr; gap: 6px 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+.mn-rows dt { color: var(--ink2); font-size: 14px; }
+.mn-rows dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; min-width: 0; }
+.mn-rows code { overflow-wrap: anywhere; color: var(--ink); }
+.mn-rows a, .mn-rows .copy { font-size: 13px; }
+.mn-rows .copy { background: none; border: 0; padding: 2px 4px; min-height: 24px; color: var(--ink); font: 500 13px var(--ui); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line2); }
+.mn-rows .copy:hover { text-decoration-color: var(--ink); }
+@media (max-width: 720px) { .mn-rows > div { grid-template-columns: 1fr; } }
+
+.mn-strip { padding: 56px 0 64px; border-top: 1px solid var(--line); }
+.mn-strip .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px clamp(32px, 5vw, 80px); align-items: start; }
+.mn-strip h2 { font: 400 clamp(32px, 4vw, 52px)/1.04 var(--display); margin: 16px 0 14px; }
+.mn-strip h2 em { font-style: italic; color: var(--amber); }
+.mn-strip .mn-lede { color: var(--ink2); font-size: 16px; max-width: 46ch; }
+.mn-strip .mn-lede strong { color: var(--ink); font-weight: 500; }
+.mn-strip .mn-verify { margin-top: 14px; font: 400 13px/1.6 var(--mono); color: var(--mute); }
+@media (max-width: 900px) { .mn-strip { padding: 44px 0 48px; } .mn-strip .wrap { grid-template-columns: minmax(0, 1fr); } }

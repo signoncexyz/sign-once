@@ -52,3 +52,18 @@ article.md li { margin-bottom: 10px; }
   .doc tr { padding: 14px 0; border-bottom: 1px solid var(--line2); }
   .doc th, .doc td { border: 0; padding: 0 0 4px; }
 }
+
+/* the contracts on mainnet (home strip, status, docs) */
+.mn-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border: 1px solid var(--line2); border-radius: 99px; font: 500 13px/1 var(--ui); color: var(--ink); background: rgba(255, 90, 31, .08); }
+.mn-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 4px rgba(255, 90, 31, .18), 0 0 14px var(--ember); }
+.mn-rows { display: grid; gap: 0; margin: 0; }
+.mn-rows > div { display: grid; grid-template-columns: 190px 1fr; gap: 6px 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+.mn-rows dt { color: var(--ink2); font-size: 14px; }
+.mn-rows dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; min-width: 0; }
+.mn-rows code { overflow-wrap: anywhere; color: var(--ink); }
+.mn-rows a, .mn-rows .copy { font-size: 13px; }
+.mn-rows .copy { background: none; border: 0; padding: 2px 4px; min-height: 24px; color: var(--ink); font: 500 13px var(--ui); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line2); }
+.mn-rows .copy:hover { text-decoration-color: var(--ink); }
+@media (max-width: 720px) { .mn-rows > div { grid-template-columns: 1fr; } }
+.doc td .copy { background: none; border: 0; padding: 2px 4px; min-height: 24px; color: var(--ink); font: 500 13px var(--ui); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line2); }
+.doc td .copy:hover { text-decoration-color: var(--ink); }

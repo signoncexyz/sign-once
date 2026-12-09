@@ -1,36 +1,12 @@
-<ul class="plats">
-  <li data-os="win">
-    <h3>Windows</h3>
-    <div>
-      <p>Windows 10 and 11. The .msi installs for your user, without admin rights.</p>
-      <div class="get" data-get="win"></div>
-      <p class="state mono" data-state="win">Installer not published yet. <a href="/docs#build">Build it from source</a>.</p>
-    </div>
-  </li>
-  <li data-os="mac">
-    <h3>macOS</h3>
-    <div>
-      <p data-lead="mac">No macOS download. Build it from source on a Mac.</p>
-      <div class="get" data-get="mac"></div>
-      <p><a class="textlink" href="/docs/guide#2-install">Build steps in the guide</a></p>
-    </div>
-  </li>
-  <li data-os="linux">
-    <h3>Linux</h3>
-    <div>
-      <p data-lead="linux">AppImage and .deb for 64-bit Linux. Needs WebKitGTK 4.1.</p>
-      <div class="get" data-get="linux"></div>
-      <p><a class="textlink" href="/docs/guide#2-install">Linux notes in the guide</a></p>
-    </div>
-  </li>
-  <li data-os="cli">
-    <h3>Companion CLI</h3>
-    <div>
-      <p>The online half: relay, next-key QR, status, watcher and the agent demo.</p>
-      <div class="cmd cut"><code>npx once-vault</code><span data-npm>not on npm yet</span></div>
-      <div class="get" data-get="cli"></div>
-    </div>
-  </li>
-</ul>
-<p class="sums">Check the file against <a data-sums href="/docs#verify">SHA256SUMS</a> before you run it.</p>
-<p class="guide"><a class="textlink" data-guide href="/docs/guide">User guide</a></p>
+<div class="getit" data-getit data-os="win">
+  <a class="gi-btn" data-gi-btn href="/dl/{{WIN_SETUP_FILE}}" download data-dl="main">
+    <span class="gi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg></span>
+    <span class="gi-t"><b data-gi-label>Download for Windows</b><small data-gi-sub>Free · {{WIN_SETUP_SIZE}} · Windows 10 and 11</small></span>
+  </a>
+  <p class="gi-note" data-gi-note hidden></p>
+  <p class="gi-switch" role="group" aria-label="Choose your computer"><span>Another computer?</span>
+    <button type="button" data-gi-os="win" aria-pressed="true">Windows</button>
+    <button type="button" data-gi-os="linux" aria-pressed="false">Linux</button>
+    <button type="button" data-gi-os="mac" aria-pressed="false">Mac</button>
+  </p>
+</div>

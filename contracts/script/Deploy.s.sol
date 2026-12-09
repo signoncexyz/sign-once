@@ -9,9 +9,13 @@ import {OnceFactory} from "../src/OnceFactory.sol";
 /// Real deploy (OWNER ONLY, see ../DEPLOY.md):  forge script script/Deploy.s.sol --rpc-url $RPC --broadcast --account <keystore>
 contract Deploy is Script {
     uint256 constant ROBINHOOD_CHAIN_ID = 4663;
+    uint256 constant ROBINHOOD_TESTNET_ID = 46630;
 
     function run() external returns (OnceFactory factory) {
-        require(block.chainid == ROBINHOOD_CHAIN_ID, "wrong chain: expected Robinhood Chain (4663)");
+        require(
+            block.chainid == ROBINHOOD_CHAIN_ID || block.chainid == ROBINHOOD_TESTNET_ID,
+            "wrong chain: expected Robinhood Chain (4663) or its testnet (46630)"
+        );
         vm.startBroadcast();
         factory = new OnceFactory();
         vm.stopBroadcast();

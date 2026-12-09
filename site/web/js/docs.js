@@ -1,6 +1,6 @@
 // /docs, /security, /status: outline tracking and everything those pages read from data.js.
 import { loadData, mark, fmt, short, FLAGS } from "./data.js";
-import { bindGuide } from "./lib/downloads.js";
+import { bindGuide, bindCopy } from "./lib/downloads.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -22,6 +22,8 @@ const td = (text, cls) => { const el = document.createElement("td"); el.textCont
 async function main() {
   const d = await loadData();
   bindGuide(d);
+  bindCopy();
+  if (d.mainnet) for (const e of $$("[data-mn-verify]")) e.textContent = d.mainnet.sourceVerified ? "Source verified on Blockscout" : "Source verification pending";
 
   if (FLAGS.repoPublic) $$("[data-repo]").forEach((el) => { el.innerHTML = 'The source is public: <a href="https://github.com/signoncexyz/sign-once">github.com/signoncexyz/sign-once</a>.'; });
   for (const a of $$("[data-sums]")) {
@@ -68,6 +70,21 @@ async function main() {
       : `No fork is running (read ${s.readAt.slice(11, 19)} UTC).`;
   };
   $("[data-recheck]").addEventListener("click", check);
+
+  const mnLine = $("[data-mn-line]");
+  const readCode = async () => {
+    for (const e of $$("[data-mn-code]")) e.textContent = "code size: reading it from the chain";
+    const r = await fetch("/api/mainnet-code").then((x) => x.json()).catch(() => null);
+    for (const e of $$("[data-mn-code]")) {
+      const c = r?.contracts?.[e.dataset.mnCode];
+      e.textContent = c ? (c.bytes > 0 ? "code size: " + fmt(c.bytes) + " bytes, read from chain " + r.chainId + " at " + r.readAt.slice(11, 19) + " UTC" : "no code at this address on chain " + r.chainId) : "code size: the public RPC did not answer, try again";
+    }
+    const live = r?.ok && Object.values(r.contracts).every((c) => c.bytes > 0);
+    mnLine.classList.toggle("up", !!live);
+    mnLine.textContent = live ? "Live on Robinhood Chain. Both contracts have code on chain." : r?.ok ? "Warning: an address has no code on chain right now." : "Could not read the chain right now. The addresses below are from the deploy record.";
+  };
+  $("[data-mn-recheck]")?.addEventListener("click", readCode);
+  if (mnLine) readCode();
   check();
 
   for (const tr of $$("[data-files] tr")) {
